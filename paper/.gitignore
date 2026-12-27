@@ -1,3 +1,5 @@
+.psepress/
+build/
 *.aux
 *.bbl
 *.blg
@@ -14,3 +16,9 @@ figures/*.fls
 figures/*.log
 figures/*.pdf
 figures/*.synctex.gz
+figures/*_standalone.aux
+figures/*_standalone.fdb_latexmk
+figures/*_standalone.fls
+figures/*_standalone.log
+figures/*_standalone.pdf
+figures/*_standalone.synctex.gz
