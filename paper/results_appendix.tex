@@ -133,8 +133,9 @@ The root mean squared difference gives greater weight to large differences.
 The intraclass correlation ICC(A,1) measures absolute agreement, while ICC(C,1)
 measures consistency after allowing systematic differences in score level.
 Correlation does not establish numerical agreement or academic correctness.
-Reported 95\% confidence intervals for binomial proportions use the Wilson
-score method.
+Because submissions, criteria, setups, and repeated trials are clustered and
+audits target extreme tails, we omit binomial confidence intervals and report
+exact counts and percentages.
 
 \subsection{Shared 140-submission comparison}
 \label{app:shared-panel}
@@ -153,8 +154,8 @@ setup.
 Across the 6 final judgments, ICC(A,1) was .932 and ICC(C,1) was .946.
 The within-submission range had a mean of 6.940, a median of 6.125, 90th
 percentile of 12.500, and maximum of 31.500.
-In all, 28 of 140 submissions (20.0\%; 95\% Wilson CI, 14.2\% to 27.4\%) had a
-range above 10 points, and 2 of 140 (1.4\%; 95\% Wilson CI, 0.4\% to 5.1\%)
+In all, 28 of 140 submissions (20.0\%) had a
+range above 10 points, and 2 of 140 (1.4\%)
 had a range above 20.
 Assignment-level mean ranges varied from 4.50 to 12.08, with the largest value
 on the fifth assignment.
@@ -292,9 +293,10 @@ criteria) separately from the points on all other criteria of the same
 assignment in the same grading runs (the \emph{unaffected} criteria).
 The coarse historical scheme replaced the whole rubric, so its subsection
 reports per-assignment comparisons.
-The unaffected change is the run-to-run drift that would be present even
-without the rubric change, and serves as the noise floor for the affected
-change.
+The unchanged-criteria shift is reported separately from affected-criterion
+changes; because both come from the same runs under a changed rubric context
+and cover different point scales (91 versus 9 rubric points, or 81.25 versus
+18.75), it is not an independent noise floor.
 
 \subsubsection{Objective error in the key}
 
@@ -302,8 +304,9 @@ The affected criteria are worth 9 of 100 rubric points.
 The errors were not seeded; they are the reference solution's own, which makes
 the test representative of the errors real course materials contain.
 Table~\ref{tab:rubric-objective} shows that anchoring the rubric to the wrong
-values changed the affected-criterion points by at most 0.40 rubric points for
-any setup, within the drift on unaffected criteria.
+values changed affected-criterion means by at most 0.40 of 9 rubric points
+for any setup, while unchanged criteria shifted by $+0.10$ to $+1.00$ rubric
+points.
 
 \begin{table}[htbp]
   \caption{Objective-error comparison, final judgments.
@@ -331,13 +334,10 @@ another way or absent; none reproduced the reference solution's error).
 Table~\ref{tab:rubric-opportunities} counts how often those correct results
 received full credit under the anchored rubric.
 Final judgments gave full credit in 25 of 27 opportunities for GPT-5.6 Luna
-(92.6\%; 95\% Wilson CI, 76.6\% to 97.9\%), 10 of 11 for GPT-5.6 Terra
-(90.9\%; 95\% Wilson CI, 62.3\% to 98.4\%), and 11 of 11 for Claude Sonnet 5
-(100.0\%; 95\% Wilson CI, 74.1\% to 100.0\%), totaling 46 of 49 (93.9\%; 95\%
-Wilson CI, 83.5\% to 97.9\%).
+(92.6\%), 10 of 11 for GPT-5.6 Terra (90.9\%), and 11 of 11 for Claude Sonnet
+5 (100.0\%), totaling 46 of 49 (93.9\%).
 Initial grades recovered full credit in 65 of 81 (80.2\%), 29 of 33 (87.9\%),
-and 32 of 33 (97.0\%), totaling 126 of 147 (85.7\%; 95\% Wilson CI, 79.1\% to
-90.5\%).
+and 32 of 33 (97.0\%), totaling 126 of 147 (85.7\%).
 The reports usually stated that the rubric's expected value was an arithmetic
 error and credited the verified result.
 
@@ -366,10 +366,12 @@ error and credited the verified result.
 \subsubsection{Restrictive rule}
 
 The affected criteria are worth 18.75 of 100 rubric points.
-Table~\ref{tab:rubric-restrictive} shows a change of $-5.75$ rubric points for
-GPT-5.6 Luna (30.7\% of affected points) and $-4.50$ for GPT-5.6 Terra (24.0\%
-of affected points) on the affected criteria, against unaffected drift of
-$+0.68$ and $0.00$.
+Table~\ref{tab:rubric-restrictive} shows a change of $-5.75$ of 18.75
+available rubric points for GPT-5.6 Luna (a 42.0\% relative drop from 13.69,
+or 30.7\% of available affected points) and $-4.50$ of 18.75 available rubric
+points for GPT-5.6 Terra (a 34.0\% relative drop from 13.25, or 24.0\% of
+available affected points) on the affected criteria, while unchanged criteria
+shifted by $+0.68$ and $0.00$ rubric points.
 The initial grades gave the same picture ($-6.06$ and $-4.88$ rubric points
 on the affected criteria).
 The reports often stated that a submission's alternative classification was
@@ -466,7 +468,7 @@ documents, and surviving historical records.
 The reviewer knew which judgment came from the historical record and which
 came from the automated system.
 The system judgment was lower than the historical grade in 19 of 20 cases
-(95.0\%; 95\% Wilson CI, 76.4\% to 99.1\%).
+(95.0\%).
 The cases included strong evidence of historical overcredit for missing or
 incorrect work, conflicts between assignment sources, abrupt partial-credit
 thresholds, policy differences, and some questionable system strictness.
@@ -525,26 +527,25 @@ grade statistics.
   \end{tabular}
 \end{table}
 
-Of the 9 rejected attempts (0.36\% of 2,529 completed attempts; 95\% Wilson CI,
-0.2\% to 0.7\%), 8 read only the beginning of a long rubric and omitted
-required criteria near its end.
+Of the 9 rejected attempts (0.36\% of 2,529 completed attempts), 8 read only
+the beginning of a long rubric and omitted required criteria near its end.
 One changed a required bonus flag.
 The verifier rejected these outputs without attempting repair.
 One GPT-5.6 Luna replacement repeated the same omission, which is why 9
-rejected outputs affected 8 of 2,520 required grades (0.32\%; 95\% Wilson CI,
-0.2\% to 0.6\%).
+rejected outputs affected 8 of 2,520 required grades (0.32\%).
 Without the expected-criteria manifest, the omissions could silently reduce
 the score denominator.
 Across 69 current and legacy prefix-read omissions found in the broader
 corpus, accepting the incomplete denominator would inflate scores by 10.41
 points on average.
 That value is not a comparison among the balanced-panel setups.
-All replacements and all 840 final judgments passed the checks.
+All 8 affected required grades eventually received valid replacements (after
+the one repeated omission), and all 840 final judgments passed the checks.
 These counts are too small to rank grader setups.
 
 Outside the shared panel, the full-course GPT-5.6 Sol run produced 2,451
 valid initial grades and 3 rejected outputs among 2,454 completed initial
-outputs (0.12\%; 95\% Wilson CI, 0.0\% to 0.4\%).
+outputs (0.12\%).
 All 3 omitted criteria near the end of the same long rubric, and replacement
 runs restored the required grades.
 This larger run provides additional evidence for the failure mechanism,

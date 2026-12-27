@@ -13,18 +13,19 @@ Requires `pdflatex`, `latexmk`, and `bibtex`. Compiles the full single-column ar
 
 ## ESCAPE 37 submission (`escape.tex`)
 
-Targets the official PSE Press *Systems and Control Transactions* (SCT) format for ESCAPE 37 (5 to 8 pages, two-column, maximum 250-word abstract). The Makefile downloads the pinned PSE Press template (`psepress/psepress` commit `5d29cf2ef30016aee67814d59cddd279e38de3d2`, MIT license) into `.psepress/` so no binary fonts, logos, or Word templates are committed to this repository.
+Targets the official PSE Press *Systems and Control Transactions* (SCT) format for ESCAPE 37 (5 to 8 pages, two-column, maximum 250-word abstract). The Makefile downloads the pinned PSE Press template (`psepress/psepress` commit `5d29cf2ef30016aee67814d59cddd279e38de3d2`, MIT license) into `.psepress/` and records the commit in `.psepress/.commit` so no binary fonts, logos, or Word templates are committed to this repository.
 
 ```bash
-make -C paper escape         # two-column SCT PDF: build/escape/escape37.pdf
-make -C paper escape-review  # single-column review PDF: build/escape-review/escape37-review.pdf
-make -C paper escape-zip     # LaTeX ZIP for Overleaf or psepress.github.io/psepress
-make -C paper escape-docx    # official ESCAPE 37 DOCX via PSE Press latex_to_word.py
+make -C paper escape         # draft two-column SCT PDF: build/escape/escape37.pdf
+make -C paper escape-review  # draft single-column review PDF: build/escape-review/escape37-review.pdf
+make -C paper escape-zip     # draft LaTeX ZIP for Overleaf or psepress.github.io/psepress
+make -C paper escape-docx    # draft ESCAPE 37 DOCX via PSE Press latex_to_word.py
+make -C paper escape-final   # gated final build: checks pending items, abstract, pages, then builds PDF/ZIP/DOCX
 ```
 
-Requires `lualatex`, `biber`, `pdflatex`, `latexmk`, `pdftoppm`, `curl`, `tar`, `zip`, and `python3`.
+Requires `lualatex`, `biber`, `pdflatex`, `latexmk`, `pdftoppm`, `pdfinfo`, `curl`, `tar`, `zip`, and `python3`.
 
-Both `main.tex` and `escape.tex` include a fail-closed `\pending{...}` macro gated by `\ifsubmission`: set `\submissiontrue` before final submission so the build stops if any unresolved marker remains.
+Both `main.tex` and `escape.tex` include a `\pending{...}` macro gated by `\ifsubmission` for LaTeX builds. Because `escape-zip` and the PSE Press `latex_to_word.py` converter bypass TeX conditionals, always run `make -C paper escape-final` for submission packaging: it fails if any `\pending{}` marker remains after `\begin{document}`, if the abstract exceeds 250 words, or if `escape37.pdf` falls outside 5 to 8 pages, and it enables `\submissiontrue` before producing the PDF, ZIP, and DOCX.
 
 ## Cleanup
 

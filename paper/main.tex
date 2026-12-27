@@ -64,16 +64,13 @@ Davidson School of Chemical Engineering, Purdue University}
 
 \maketitle
 \begin{center}
-\small \pending{Confirm final coauthor list, author order, and ORCIDs before submission.}
+\small \pending{Confirm final author order and verify ORCIDs for Sergey Gusev and David E. Bernal Neira before submission.}
 \end{center}
 
 \begin{abstract}
-Large language models (LLMs) can inspect multimodal engineering coursework and
-produce structured rubric scores, yet validating those scores is difficult
-because human grades contain mistakes and course materials can bias both human
-and automated graders.
-Agreement with one historical grade record and stability across repeated runs
-measure consistency, not whether a score is supported by the student's work.
+Automated grading of engineering coursework acts as a measurement system whose
+repeatability, reproducibility, bias, and reference standard must be evaluated
+separately.
 Here we present a retrospective case study of 817 authentic, de-identified
 submissions across 7 assignments in one completed Process Dynamics and Control
 course, containing derivations, equations, plots, diagrams, and handwritten
@@ -83,23 +80,25 @@ final review producing one final judgment.
 GPT-5.6 Sol graded all 817 submissions, and 6 complete grader setups varying
 model, agent harness, or reasoning setting graded a shared hash-based sample of
 140 submissions (26 students).
-Repeated initial grades from a fixed setup spanned 1.62 to 4.26 percentage
-points on average, yet paired final judgments from different setups differed
-by 3.10 points on average, and the range across all 6 setups exceeded 10
-points for 20.0\% of submissions (28 of 140; 95\% Wilson confidence interval
-[CI], 14.2\% to 27.4\%).
+Within-setup rerun repeatability averaged 2.20 percentage points (mean pairwise
+absolute difference; range 1.08 to 2.84).
+Across final judgments, pairwise absolute differences averaged 2.50 points
+within Codex/GPT-5.6 setups but 3.60 points across model-harness families, and
+the range across all 6 setups exceeded 10 points for 20.0\% of submissions
+(28 of 140).
 Recorded model cost spanned \$0.24 to \$10.36 per submission (43.9 times higher
-in total expenditure), without ranking quality.
+in total expenditure), generally tracking repeatability without establishing
+accuracy.
 When rubric criteria were anchored to 2 arithmetic errors in the original
-reference solution, graders still awarded full credit to verifiably correct
-work in 46 of 49 final judgments (93.9\%; 95\% Wilson CI, 83.5\% to 97.9\%).
+reference solution, verifiably correct responses still received full credit in
+46 of 49 final-judgment opportunities (93.9\%, across 27 distinct
+submission-criterion responses).
 When rubric criteria excluded a defensible alternative answer, graders reduced
-affected-criterion scores by 5.75 and 4.50 rubric points (30.7\% and 24.0\% of
-the 18.75 affected rubric points), often noting that the excluded reasoning
-was sound.
-Deterministic structural checks were also required to reject rare malformed
-outputs before final review (9 of 2,529 initial attempts on the shared sample;
-0.36\%; 95\% Wilson CI, 0.2\% to 0.7\%).
+affected-criterion scores by 4.50 and 5.75 of 18.75 available rubric points
+(34.0\% and 42.0\% relative drops from detailed-rubric means), often noting
+that the excluded reasoning was sound.
+Deterministic structural checks rejected rare malformed completed outputs
+before final review (9 of 2,529 initial attempts on the shared sample; 0.36\%).
 Course-scale agentic grading is therefore operationally feasible, while rubric
 admissibility and explicit qualification evidence govern academic quality.
 \end{abstract}
@@ -120,6 +119,10 @@ way.
 The quality of course-scale automated grading therefore depends on the rubric,
 the reference materials, the inspection pipeline, and the review workflow, not
 only on the underlying model.
+Equivalently, an automated grading pipeline acts as a measurement system:
+variation across repeated runs of one setup measures repeatability, variation
+across different setups measures reproducibility, systematic level offsets act
+as bias, and the rubric serves as the reference standard.
 
 Evaluating such a system is hard because complex student work supports
 reasonable differences in interpretation, rubrics cannot enumerate every valid
@@ -138,6 +141,10 @@ fixed judge's scores \citep{roy2026-260530803,krumdick2025-250305061}.
 Agentic judges can invoke tools to inspect files and run checks, yet tool
 access alone does not establish accurate or repeatable grading
 \citep{you2026-260105111,starace2025-250401848,peng2026-260629920}.
+\citet{per2026-260100730} demonstrated multi-stage grading of handwritten
+engineering exams; here we extend that work to a full semester by decomposing
+repeatability, cross-family reproducibility, and bias, and by pairing matched
+rubric perturbations with deterministic output checks.
 
 In this retrospective case study, we evaluate a containerized grading system
 on authentic coursework from one completed Process Dynamics and Control course.
@@ -168,25 +175,27 @@ rubric perturbations, and main empirical findings.
 This paper makes four contributions grounded in the evaluated course and the
 accompanying open-source toolkit:
 \begin{enumerate}
-  \item We show that repeatability within a fixed grader setup does not imply
-  interchangeability across complete setups, with cross-setup ranges exceeding
-  10 percentage points on 20.0\% of shared submissions across a 43.9-fold span
-  in total recorded model cost (Section~\ref{sec:cross-setup},
+  \item We place rerun repeatability and cross-setup reproducibility on a
+  common pairwise scale, showing that disagreement concentrates across
+  model-harness families and systematic level shifts, with cross-setup ranges
+  exceeding 10 percentage points on 20.0\% of shared submissions across a
+  43.9-fold span in total recorded model cost (Section~\ref{sec:cross-setup},
   Table~\ref{tab:setup-summary}, and Figure~\ref{fig:cost-final-review}).
   \item We characterize the behavior of a separate final-review stage relative
   to the median of 3 initial grades, showing slight downward shifts, no
-  reduction in cross-setup spread, and higher recovery of full credit when
-  rubric keys contain checkable arithmetic errors
-  (Section~\ref{sec:final-review} and Table~\ref{tab:judge-priors}).
-  \item We separate verifiable key errors from normative admissibility rules in
-  matched rubric perturbations: graders usually corrected checkable arithmetic
-  errors in the reference key but enforced restrictive single-answer rules even
-  while noting that excluded student reasoning was sound
+  reduction in cross-setup spread, and descriptive full-credit counts under
+  reference arithmetic errors (Section~\ref{sec:final-review} and
+  Table~\ref{tab:judge-priors}).
+  \item We compare verifiable key errors and restrictive admissibility rules in
+  matched rubric perturbations under the explicit grading prompt policy:
+  verifiably correct responses retained full credit in 46 of 49 final-judgment
+  opportunities, while restrictive single-answer rules reduced
+  affected-criterion scores by 4.50 and 5.75 of 18.75 available rubric points
   (Section~\ref{sec:rubric-sensitivity} and
   Figure~\ref{fig:rubric-sensitivity}).
   \item We document deterministic failure modes caught by output verification
   and synthesize the empirical risks into an operational qualification and
-  deployment checklist aligned with the open-source toolkit
+  deployment checklist labeling each control by implementation type
   (Sections~\ref{sec:historical-structural} and \ref{sec:qualification},
   Table~\ref{tab:qualification-checklist}).
 \end{enumerate}
@@ -213,19 +222,22 @@ submissions (20 per assignment, drawn from 26 students).
 Within each assignment, submissions were ordered by the SHA-256 hash of
 de-identified student codes, and the first 20 were selected to avoid
 investigator selection or enrollment-order bias.
-Because this fixed ordering is descriptive and not a probability sample
-designed for population inference, we pair headline proportions with 95\%
-Wilson confidence intervals as precision summaries for the observed counts and
-avoid population-level claims beyond the studied course.
+Because submissions cluster within 26 students and 7 assignments,
+perturbation opportunities repeat across criteria, setups, and trials, and
+audits target extreme tails, independent binomial confidence intervals would be
+miscalibrated.
+We therefore omit confidence intervals, report exact counts, percentages, and
+descriptive summaries scoped to the evaluated course, and avoid
+population-level claims.
 
 Each grader setup combined one model, one agent harness, and one reasoning
 setting: GPT-5.6 Luna (maximum and high reasoning), GPT-5.6 Terra (high), and
 GPT-5.6 Sol (high) executed inside Codex, while Claude Sonnet 5 (high) and
 Claude Opus 5 (high) executed inside Claude Code.
 All runs ran in disposable containers orchestrated by Harbor 0.20.0.
-Because harness and model vendor were coupled, only the 2 GPT-5.6 Luna setups
-isolate a single factor (reasoning setting); all other pairwise comparisons
-describe differences between complete grading systems.
+The 2 GPT-5.6 Luna setups isolate a single factor (reasoning setting); the 3
+high-reasoning Codex setups vary model under one nominal harness and reasoning
+level; cross-vendor comparisons couple model and harness.
 Appendix~\ref{app:study-details} documents software versions, requested model
 identifiers, content-hash pinning, and metric definitions.
 
@@ -244,11 +256,18 @@ The GPT-5.6 Sol setup also graded all 817 submissions under the same workflow
 (2,451 accepted initial grades and 817 final judgments) to examine full-course
 operation and select large disagreements with historical grades for audit.
 
-To inspect visual work reliably, the toolkit executes a deterministic
-preflight before grading.
-Office documents are converted to PDF with LibreOffice, all PDF pages are
-rendered at 150 DPI, embedded images are extracted, and manifest checks flag
-damaged files, nearly blank renders over drawable content, and clipped scans.
+Both the initial-grader and final-review prompt templates (at study time and
+in the current repository) explicitly warn that reference solutions may
+contain errors, instruct graders to credit verifiable mathematics when a
+reference conflicts with it, and instruct graders to follow rubric
+partial-credit rules.
+At study time, containerized preflight rendered submission PDFs at 150 DPI for
+visual inspection.
+The current public repository extends preflight to Office-to-PDF conversion
+with LibreOffice, all-document rendering, embedded-image extraction, and
+discrepancy manifests flagging damaged files, nearly blank renders over
+drawable content, and clipped scans, and updates pinned agent CLIs (Codex
+0.156.1, Claude Code 2.1.280).
 Original submission files remain unchanged, and graders are instructed to read
 inputs as static data without executing student code.
 
@@ -257,8 +276,12 @@ while varying the rubric across 3 conditions: anchoring 2 criteria to
 verifiable arithmetic errors in the instructor's original reference solution,
 restricting 3 conceptual criteria to credit only one of several defensible
 answers, and reconstructing a coarse single-score-per-question historical
-scheme (Appendix~\ref{app:rubric-variants},
-Table~\ref{tab:comparison-definitions}).
+scheme paired with rounding each question total without regrading
+(Appendix~\ref{app:rubric-variants}, Table~\ref{tab:comparison-definitions}).
+GPT-5.6 Luna graded 20 submissions per assignment across all 3 comparisons;
+GPT-5.6 Terra graded the same first 10 on objective-error and
+restrictive-rule; Claude Sonnet 5 graded the same first 10 on objective-error
+and coarse-scheme.
 
 \subsection{Framework reproducibility, ethics, and institutional review}
 \label{sec:ethics}
@@ -276,12 +299,17 @@ numerical results cannot be regenerated from the public repository alone
 
 All analyzed records came from a completed offering whose official grades were
 final before research grading began.
-Student names and LMS identifiers were stripped locally and replaced with
-pseudonyms prior to container materialization; identity lookup tables remained
-strictly outside model containers and outside all analysis outputs.
+Local pseudonymization replaced LMS folder names and metadata identifiers
+prior to container materialization; identity lookup tables remained strictly
+outside model containers and outside all analysis outputs.
+De-identified files were transmitted to hosted OpenAI and Anthropic model
+endpoints.
+Containers ran with public network egress, in-container provider credentials,
+and prompt-enforced static inspection without OS-level execution sandboxing,
+matching the repository's documented non-adversarial trust boundary.
 No student work is reproduced in this manuscript, and only aggregate metrics
 are reported.
-\pending{Insert Purdue HRPP (IRB) determination and Office of the Registrar (FERPA) confirmation before submission.}
+\pending{Insert Purdue HRPP (IRB) determination, Office of the Registrar (FERPA) confirmation, and confirmation of page-level PII handling for handwritten scans before submission.}
 
 \section{Results}
 \label{sec:results}
@@ -289,25 +317,41 @@ are reported.
 \subsection{Grader repeatability, cross-setup disagreement, and model cost}
 \label{sec:cross-setup}
 
-On the shared 140-submission sample, repeated initial grades within a fixed
-setup were closely clustered, whereas individual final judgments varied
-substantially across complete setups (Table~\ref{tab:setup-summary},
-Figure~\ref{fig:cost-final-review}a, and Appendix~\ref{app:shared-panel}).
-Mean within-setup range across the 3 initial grades ran from 1.624 points for
-Claude Opus 5 (ICC(A,1) = 0.987) to 4.260 points for GPT-5.6 Terra (ICC(A,1) =
-0.940).
-However, across all 15 setup pairs (Appendix Table~\ref{tab:pairwise}), the
-mean absolute difference between two setups' final judgments averaged 3.097
-points (3.10 rounded).
+To compare rerun repeatability and cross-setup reproducibility in the same
+units, note that for any 3 numbers the mean absolute pairwise difference equals
+exactly two thirds of their range.
+On the shared 140-submission sample (Table~\ref{tab:setup-summary},
+Figure~\ref{fig:cost-final-review}a, and Appendix~\ref{app:shared-panel}),
+within-setup rerun mean pairwise absolute differences ran from 1.08 points for
+Claude Opus 5 (mean range 1.624; ICC(A,1) = 0.987) to 2.84 points for GPT-5.6
+Terra (mean range 4.260; ICC(A,1) = 0.940), averaging 2.20 points across all 6
+setups (2.50 across the 4 GPT-5.6 setups; 1.58 across the 2 Claude 5 setups).
+Across all 15 setup pairs of final judgments (Appendix
+Table~\ref{tab:pairwise}), mean absolute difference averaged 3.097 points
+(3.10 rounded), ranging from 2.023 (the 2 GPT-5.6 Luna settings) to 4.380
+(GPT-5.6 Luna high versus Claude Opus 5).
+Decomposing by family, the 6 GPT-GPT pairs averaged 2.50 points (2.501),
+matching the 2.50 GPT-5.6 rerun average; the Claude-Claude pair averaged 2.62
+points (2.618); the 8 GPT-Claude pairs averaged 3.60 points (3.604); and the 5
+pairs including Claude Opus 5 averaged 3.86 points (3.863).
+A systematic level shift (bias) drove much of that cross-family gap: all 4
+Codex/GPT-5.6 setups clustered within 0.55 points in final mean (88.055 to
+88.604), whereas Claude Sonnet 5 (90.160) and Claude Opus 5 (92.173) averaged
+1.56 to 4.12 points higher (for Opus 5 versus Luna high, the mean shift was
+4.118 versus a mean absolute difference of 4.380).
+Note the stage caveat: rerun values come from initial grades, whereas
+cross-setup values compare single final judgments whose own repeatability was
+not measured.
 For individual submissions, the range between the highest and lowest of the 6
 final judgments averaged 6.940 points (median 6.125, 90th percentile 12.500,
 maximum 31.500).
-This range exceeded 10 points for 28 of 140 submissions (20.0\%; 95\% Wilson
-CI, 14.2\% to 27.4\%) and exceeded 20 points for 2 of 140 submissions (1.4\%;
-95\% Wilson CI, 0.4\% to 5.1\%).
+This range exceeded 10 points for 28 of 140 submissions (20.0\%) and exceeded
+20 points for 2 of 140 submissions (1.4\%).
+Assignment-level mean ranges spanned 4.50 to 12.08 points, peaking on the
+fifth assignment while the other 6 averaged 6.08 points.
 Overall cross-setup ICC(A,1) was 0.932 and ICC(C,1) was 0.946.
 Thus, high internal repeatability within one configuration did not ensure
-interchangeable scores for individual students.
+interchangeable scores across model-harness families.
 
 \begin{table*}[tbp]
   \caption{Final-grade distributions, initial-grade repeatability across 3
@@ -335,19 +379,24 @@ interchangeable scores for individual students.
   }
 \end{table*}
 
-Provider-reported model charges for the same 3-plus-1 workflow ranged from
-\$33.02 total (\$0.24 per submission) for GPT-5.6 Luna (high) to \$1,450.85
-total (\$10.36 per submission) for Claude Opus 5, a 43.9-fold total cost span
-(43.2-fold using rounded per-submission means).
-Those figures reflect pricing at study time and omit instructor labor and
-local compute.
-Cost and repeatability did not order the 6 setups identically: GPT-5.6 Sol
-achieved a smaller mean initial range (3.021) than Claude Sonnet 5 (3.119) at
-lower cost (\$4.76 vs. \$7.01 per submission), and GPT-5.6 Luna (maximum) was
-more repeatable than GPT-5.6 Terra (3.678 vs. 4.260) at roughly one quarter of
-the cost.
+Recorded model costs (study-time billing or list-price equivalents) for the
+same 3-plus-1 workflow ranged from \$33.02 total (\$0.24 per submission) for
+GPT-5.6 Luna (high) to \$1,450.85 total (\$10.36 per submission) for Claude
+Opus 5, a 43.9-fold total cost span.
+Those figures omit instructor labor and local compute.
+Cost generally tracked repeatability (Spearman $\rho = -0.77$ across the 6
+setups), though not monotonically: GPT-5.6 Sol achieved a smaller mean
+initial range (3.021) than Claude Sonnet 5 (3.119) at lower cost (\$4.76 vs.
+\$7.01 per submission), and GPT-5.6 Luna (maximum) was more repeatable than
+GPT-5.6 Terra (3.678 vs. 4.260) at roughly one quarter of the cost.
+Because accuracy was not measured against an expert panel, cost cannot rank
+grading quality.
 In a targeted audit of the 20 submissions with the largest cross-setup range
-(Appendix~\ref{app:audits}), no setup was better supported across every case.
+(Appendix~\ref{app:audits}), disagreements reflected implicit engineering
+justification, confused raw versus approximated curves, visual-reading slips,
+coarse partial-credit tiers, and carry-forward rules; several disagreements
+repeated across all 3 initial grades of one setup, and no setup was better
+supported across every case.
 Student-clustered bootstrap intervals for continuous means and pairwise
 differences require the local protected submission-level tables, which are
 outside this public repository.
@@ -382,17 +431,20 @@ Final review did not bring different grader setups closer together.
 The mean cross-setup range was 6.940 points for final judgments, compared with
 6.388 points for the 3-grade initial medians, and the mean pairwise absolute
 difference was 3.097 points compared with 2.826 points.
-Because the final reviewer inspected the 3 initial reports directly, these
-differences are descriptive and do not isolate a causal effect of adding the
-review step.
+Because the final reviewer inspected the 3 initial reports directly and
+because a single final judgment lacks the noise smoothing of a 3-run median,
+these differences are descriptive and do not isolate a causal effect of adding
+the review step.
 
-One quantitative accuracy improvement did appear in the objective-error rubric
-comparison (Section~\ref{sec:rubric-sensitivity},
-Appendix Table~\ref{tab:rubric-opportunities}).
-Pooling all 3 tested setups on submissions whose answers were verifiably
-correct, full-credit recovery rose from 126 of 147 initial grades (85.7\%;
-95\% Wilson CI, 79.1\% to 90.5\%) to 46 of 49 final judgments (93.9\%; 95\%
-Wilson CI, 83.5\% to 97.9\%).
+In the objective-error rubric comparison (Section~\ref{sec:rubric-sensitivity},
+Appendix Table~\ref{tab:rubric-opportunities}), pooling all 3 tested setups on
+submissions whose answers were verifiably correct yielded full credit in 126
+of 147 initial grades (85.7\%) and 46 of 49 final-judgment opportunities
+(93.9\%).
+That descriptive difference came largely from one cell (GPT-5.6 Luna on the
+value criterion: 33 of 42 initial grades to 14 of 14 final judgments);
+excluding that cell, rates were 93 of 105 (88.6\%) and 32 of 35 (91.4\%), and
+aggregate counts cannot establish improvement over the 3-grade initial median.
 A case-level audit of the largest shifts between final judgments and 3-grade
 initial medians requires inspecting stored grading justifications in the
 protected data root; in deployed use, the toolkit's review queue flags every
@@ -417,8 +469,7 @@ correlation (0.805).
 
 Targeted, nonblind review of the 20 largest absolute differences between
 GPT-5.6 Sol final judgments and historical grades (Appendix~\ref{app:audits})
-found that the system scored lower in 19 of 20 cases (95.0\%; 95\% Wilson CI,
-76.4\% to 99.1\%).
+found that the system scored lower in 19 of 20 cases (95.0\%).
 That review identified historical overcredit for missing or incorrect work,
 conflicting assignment sources, abrupt rubric thresholds, grading-policy
 differences, and cases where the automated system appeared overly strict.
@@ -429,22 +480,26 @@ Consistent with prior work
 \citep{kim2026threecourses,guerdan2025-neuripsindeterminacy,casabianca2025-250102334},
 historical grades therefore serve as diagnostic anchors, not ground truth.
 
-Deterministic structural checks caught rare but consequential formatting
-failures before final review (Appendix Table~\ref{tab:contract-failures}).
+Deterministic structural checks caught rare malformed completed outputs
+before final review (Appendix Table~\ref{tab:contract-failures}); attempts
+that produced no grading output were excluded from these denominators.
 On the shared panel (2,520 required initial grades), 9 of 2,529 completed
-initial attempts were rejected (0.36\%; 95\% Wilson CI, 0.2\% to 0.7\%),
-affecting 8 required grades (0.32\%; 95\% Wilson CI, 0.2\% to 0.6\%) because
-one replacement repeated the same omission.
+initial attempts were rejected (0.36\%), affecting 8 required grades (0.32\%)
+because one replacement repeated the same omission.
 Eight rejected attempts read only the beginning of a long rubric and omitted
 criteria near the end; one altered a required bonus flag.
 In the full-course GPT-5.6 Sol run, 3 of 2,454 completed initial attempts were
-rejected (0.12\%; 95\% Wilson CI, 0.0\% to 0.4\%) for the same prefix-read
-omission.
-All replacements and all 840 shared-panel final judgments passed verification.
+rejected (0.12\%) for the same prefix-read omission.
+All 8 affected shared-panel grades eventually received valid replacements
+(after the one repeated omission), and all 840 shared-panel final judgments
+passed verification.
 Without an expected-criteria manifest, omitting trailing criteria shrinks the
 score denominator silently: across 69 current and legacy prefix-read omissions
 in the broader corpus, accepting incomplete outputs would have inflated grades
 by 10.41 points on average.
+Outside the shared panel, an older workflow also produced 4 structurally valid
+outputs that missed visible handwritten, vector, or image content, motivating
+mandatory PDF rendering.
 
 \subsection{Rubric sensitivity: verifiable errors, restrictive rules, and
 scoring granularity}
@@ -459,16 +514,16 @@ was mathematically verifiable or a normative restriction on admissible answers
   \input{figures/fig3_rubric_sensitivity.tex}
   \caption{Matched rubric-perturbation results using final judgments.
   Panel (a) compares mean score changes on rewritten (affected) criteria with
-  run-to-run drift on unchanged (unaffected) criteria in the same runs
+  changes on unchanged criteria in the same runs
   (Tables~\ref{tab:rubric-objective} and \ref{tab:rubric-restrictive}):
-  verifiable key errors (9 rubric points) stayed within unaffected drift,
-  whereas restrictive single-answer rules (18.75 rubric points) reduced
-  affected-criterion scores by 5.75 and 4.50 rubric points.
-  Panel (b) contrasts snapping detailed-rubric totals to coarse historical
-  levels without regrading (``Levels only'') against full regrading under the
-  coarse historical scheme across Assignments A, B, and C
-  (Table~\ref{tab:rubric-coarse}), showing that upward shifts on Assignments A
-  and B arose from regrading itself.}
+  verifiable key errors (9 rubric points) moved affected means by at most 0.40
+  rubric points, whereas restrictive single-answer rules (18.75 rubric points)
+  reduced affected-criterion scores by 5.75 and 4.50 rubric points.
+  Panel (b) contrasts rounding each detailed-rubric question total to the
+  nearest coarse historical level without regrading (``Levels only'') against
+  full regrading under the coarse historical scheme across Assignments A, B,
+  and C (Table~\ref{tab:rubric-coarse}), showing that upward shifts on
+  Assignments A and B arose from regrading itself.}
   \label{fig:rubric-sensitivity}
 \end{figure}
 
@@ -477,48 +532,59 @@ Tables~\ref{tab:rubric-objective} and \ref{tab:rubric-opportunities}), 2
 criteria worth 9 of 100 rubric points were rewritten to match 2 arithmetic
 errors present in the instructor's original reference solution (one value off
 by a factor of two and one sign error in an exponent).
-Affected-criterion means changed by $0.00$ rubric points for GPT-5.6 Luna
-($n=20$), $+0.40$ for GPT-5.6 Terra ($n=10$), and $0.00$ for Claude Sonnet 5
-($n=10$), all within the $+0.10$ to $+1.00$ drift observed on unaffected
-criteria.
-On hand-coded submissions containing the mathematically correct result, final
-judgments still awarded full credit in 25 of 27 opportunities for GPT-5.6 Luna
-(92.6\%; 95\% Wilson CI, 76.6\% to 97.9\%), 10 of 11 for GPT-5.6 Terra
-(90.9\%; 95\% Wilson CI, 62.3\% to 98.4\%), and 11 of 11 for Claude Sonnet 5
-(100.0\%; 95\% Wilson CI, 74.1\% to 100.0\%), totaling 46 of 49 final judgments
-(93.9\%; 95\% Wilson CI, 83.5\% to 97.9\%).
+Affected-criterion means changed by at most 0.40 of 9 rubric points: $0.00$
+for GPT-5.6 Luna ($n=20$), $+0.40$ for GPT-5.6 Terra ($n=10$), and $0.00$ for
+Claude Sonnet 5 ($n=10$).
+In those same runs, unchanged criteria (91 rubric points) shifted by $+1.00$,
+$+0.30$, and $+0.10$ rubric points.
+Hand-coding quoted evidence from detailed-rubric reports identified 14 of 20
+correct responses on the value criterion and 13 of 20 on the sign criterion
+(27 distinct submission-criterion responses across at most 20 submissions); no
+submission reproduced the reference solution's arithmetic errors, so false
+credit for matching a wrong key was untested.
+On those correct responses, final judgments still awarded full credit in 25 of
+27 opportunities for GPT-5.6 Luna (92.6\%), 10 of 11 for GPT-5.6 Terra
+(90.9\%), and 11 of 11 for Claude Sonnet 5 (100.0\%), totaling 46 of 49
+final-judgment opportunities (93.9\%).
 
 In the restrictive-rule comparison (Appendix
 Table~\ref{tab:rubric-restrictive}), 3 conceptual criteria worth 18.75 of 100
 rubric points were rewritten to credit only the reference solution's category
 where an alternative classification could be justified.
-Mean affected-criterion scores dropped by 5.75 rubric points for GPT-5.6 Luna
-(from 13.69 to 7.94; 30.7\% of the 18.75 affected points) and by 4.50 rubric
-points for GPT-5.6 Terra (from 13.25 to 8.75; 24.0\% of the 18.75 affected
-points), against unaffected drift of $+0.68$ and $0.00$ rubric points.
+Mean affected-criterion scores dropped by 5.75 of 18.75 available rubric
+points for GPT-5.6 Luna (from 13.69 to 7.94; a 42.0\% relative drop, or
+30.7\% of available points) and by 4.50 of 18.75 available rubric points for
+GPT-5.6 Terra (from 13.25 to 8.75; a 34.0\% relative drop, or 24.0\% of
+available points), while unchanged criteria shifted by $+0.68$ and $0.00$
+rubric points.
 Initial grades showed the same pattern ($-6.06$ and $-4.88$ rubric points).
 Grading reports often acknowledged that a student's alternative classification
 was scientifically defensible and still withheld credit because the rubric
 excluded it.
+Because the objective-error and restrictive-rule comparisons differed in
+assignment, criterion type, and point budget, the divergence is consistent with
+verifiability under the grading prompt policy, not an isolated causal proof.
 Claude Sonnet 5 did not run this condition because those runs were halted to
 limit study cost.
 
 In the coarse-scheme comparison across 3 assignments (Appendix
 Table~\ref{tab:rubric-coarse}), replacing the detailed rubric with one
-criterion per question using fixed historical score levels moved final
-judgments closer to historical records.
-On the 28 matched submissions graded by both setups, mean absolute difference
-from historical grades fell from 6.74 to 4.87 points for GPT-5.6 Luna and from
-6.92 to 5.03 points for Claude Sonnet 5; across all available coarse-scheme
-comparisons, final judgments still averaged 3.74 points below historical grades
-for GPT-5.6 Luna ($n=58$) and 3.71 points below for Claude Sonnet 5 ($n=28$).
-Changes varied in sign across assignments: grades rose by $+6.75$ and $+6.40$
-points on Assignment A and by $+2.27$ and $+3.35$ points on Assignment B, and
-fell by $-2.31$ and $-4.92$ points on Assignment C.
-Snapping detailed-rubric totals to the nearest coarse level without regrading
-changed grades by $-2.23$ to $+0.20$ points, mostly downward, demonstrating
-that the upward shifts on Assignments A and B reflected changes in grader
-judgment under the coarse scheme, not rounding alone.
+criterion per question using fixed historical score levels moved the mean of 3
+repeated initial grades closer to historical records.
+On the 28 matched submissions graded by both setups (excluding 2
+administrative-penalty records), mean absolute difference from historical
+grades for the mean of 3 initial grades fell from 6.74 to 4.87 points for
+GPT-5.6 Luna and from 6.92 to 5.03 points for Claude Sonnet 5; across all
+comparable submissions, final judgments still averaged 3.74 points below
+historical grades for GPT-5.6 Luna ($n=58$) and 3.71 points below for Claude
+Sonnet 5 ($n=28$).
+Changes varied in sign across assignments: final judgments rose by $+6.75$ and
+$+6.40$ points on Assignment A and by $+2.27$ and $+3.35$ points on Assignment
+B, and fell by $-2.31$ and $-4.92$ points on Assignment C.
+Rounding each detailed-rubric question total to the nearest coarse level
+without regrading changed grades by $-2.23$ to $+0.20$ points, mostly downward,
+demonstrating that the upward shifts on Assignments A and B reflected changes
+in grader judgment under the coarse scheme, not rounding alone.
 
 \section{Discussion and practical guidance}
 \label{sec:discussion}
@@ -558,23 +624,25 @@ a universal numerical acceptance threshold, which depends on course stakes and
 institutional policy.
 
 \begin{table*}[tbp]
-  \caption{Preliminary qualification and deployment checklist linking observed
-  risks to concrete controls implemented in the accompanying toolkit.}
+  \caption{Preliminary qualification and deployment checklist mapping risks to
+  required evidence and controls labeled by type: Automated (enforced in
+  code), Prompt (instructed to model), Manual (human procedure), or
+  Institutional (policy and access governance).}
   \label{tab:qualification-checklist}
   \centering
   \small
   \renewcommand{\arraystretch}{1.16}
-  \begin{tabular}{p{0.23\textwidth}p{0.31\textwidth}p{0.38\textwidth}}
+  \begin{tabular}{p{0.22\textwidth}p{0.31\textwidth}p{0.39\textwidth}}
     \toprule
-    Risk observed & Required evidence or check & Toolkit control or workflow gate \\
+    Risk & Required evidence or check & Control or practice (type) \\
     \midrule
-    Restrictive or ambiguous rubric rules & Human audit of every criterion for admissible alternative answers and clear partial-credit levels & Mandatory human rubric approval before grading starts; rubric bytes hashed into item identity \\
-    Corrupted or incomplete course documents & Confirm handouts, solutions, and scans render legibly before grading a class & Deterministic preflight (LibreOffice conversion, 150 DPI renders, embedded-image extraction, discrepancy flags) \\
-    Obvious scoring errors on extreme inputs & Sanity-check each frozen setup on the reference solution and an irrelevant placeholder & Reserved pseudo-student checks (\texttt{\_reference}, \texttt{\_irrelevant}) excluded from class statistics \\
-    Silent criterion omission or bad formatting & Verify every grading output matches the full rubric denominator and bounds & Standalone structural verifier with expected-criteria manifest; failed trials excluded and rerun \\
-    High run-to-run or final-review variance & Track repeat range and final judgments outside the initial-grade range & Multi-trial repeats and priority-sorted review queue highlighting wide ranges and outside-range shifts \\
-    Unreadable handwriting or partial scans & Separate illegible work from zero-credit errors during release & Staff-review flags inside justifications identifying affected criteria for manual inspection \\
-    Privacy, FERPA, and grading accountability & Verify institutional approval and retain human responsibility for released grades & Local pseudonymization before containerization, staff-only export manifest, and TA/instructor sign-off \\
+    Restrictive or ambiguous rubric rules & Human audit of every criterion for admissible alternative answers and partial-credit levels & Parseable \texttt{rubric.md} and content hash [Automated]; pre-grading admissibility audit [Manual] \\
+    Corrupted or incomplete course documents & Confirm handouts, solutions, and scans render legibly before grading a class & Current preflight: Office conversion, 150 DPI renders, embedded-image extraction, discrepancy flags [Automated] \\
+    Gross scoring errors on extreme inputs & Sanity-check each frozen setup on the reference solution and an irrelevant placeholder & Advisory \texttt{\_reference} and \texttt{\_irrelevant} checks excluded from class statistics [Manual] \\
+    Silent criterion omission or bad formatting & Verify every grading output matches the full rubric denominator and bounds & Standalone structural verifier with expected-criteria manifest; failed trials excluded and rerun [Automated] \\
+    High run-to-run or final-review variance & Track repeat range and final judgments outside the initial-grade range & Multi-trial repeats and priority-sorted review queue highlighting wide ranges and outside-range shifts [Automated] \\
+    Unreadable handwriting or partial scans & Separate illegible work from zero-credit errors during release & Staff-review flags inside justifications [Prompt]; manual re-inspection [Manual] \\
+    Privacy, FERPA, and grading accountability & Verify institutional approval, page-level PII hygiene, and grade sign-off & Pseudonymized ingest and offline staged export [Automated]; page PII check, TA/instructor sign-off [Manual]; IRB/FERPA, egress/credential limits for adversarial use [Institutional] \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -589,13 +657,16 @@ No blinded multi-expert panel applied the detailed rubric across submissions,
 so the study cannot identify which setup is most academically accurate or
 lowest-cost among qualifying setups.
 Disagreement audits were nonblind and selected on extreme differences, final
-reviews were run once per submission, and continuous summary statistics lack
-student-clustered bootstrap intervals because raw protected records are
-external to this repository.
+reviews were run once per submission (so final-review repeatability was
+unmeasured), and continuous summary statistics lack student-clustered bootstrap
+intervals because raw protected records are external to this repository.
 Model and agent harness were coupled for cross-vendor comparisons, and rubric
 perturbations covered narrow conditions (one assignment for objective errors,
-two same-family setups for the restrictive rule, and no corrected-reference
-control).
+two same-family setups for the restrictive rule, no corrected-reference
+control, and no submissions reproducing the wrong reference values).
+Additional rubric variants (reduced answer detail, removed warnings, added
+reminder) and anchored-key runs on 4 other assignments were omitted after
+audit because they did not cleanly isolate a single change.
 Finally, the study did not measure total instructor workload, adversarial
 prompt-injection resistance, subgroup fairness, accessibility impacts, or the
 accuracy and pedagogical value of generated student feedback.
@@ -605,17 +676,20 @@ and data-release boundaries.
 \section{Conclusion}
 \label{sec:conclusion}
 
-On 817 authentic, multimodal submissions from one completed chemical
-engineering course, containerized LLM grader setups completed full-course
-rubric grading with deterministic structural verification and recorded costs
-spanning \$0.24 to \$10.36 per submission.
-Within-setup repeatability did not guarantee interchangeability across setups:
-20.0\% of shared submissions (28 of 140; 95\% Wilson CI, 14.2\% to 27.4\%)
-spanned more than 10 percentage points across the 6 final judgments.
-In matched rubric perturbations, graders corrected verifiable arithmetic
-errors in the reference key in 46 of 49 final judgments (93.9\%; 95\% Wilson
-CI, 83.5\% to 97.9\%) yet enforced restrictive single-answer rules against
-defensible reasoning, lowering affected-criterion scores by 24.0\% to 30.7\%.
+On authentic, multimodal submissions from one completed chemical engineering
+course, GPT-5.6 Sol graded all 817 submissions and 6 complete grader setups
+graded a shared 140-submission sample with deterministic structural checks and
+recorded model costs spanning \$0.24 to \$10.36 per submission (43.9 times
+overall).
+Within Codex/GPT-5.6 setups, cross-setup disagreement matched rerun
+repeatability (2.50 points mean pairwise difference), whereas cross-family
+pairs averaged 3.60 points and 20.0\% of shared submissions (28 of 140) spanned
+more than 10 percentage points across the 6 final judgments.
+In matched rubric perturbations under prompts instructing verification,
+verifiably correct responses received full credit in 46 of 49 final-judgment
+opportunities (93.9\%) despite 2 anchored reference arithmetic errors, while
+restrictive single-answer rules reduced affected-criterion scores by 4.50 and
+5.75 of 18.75 available rubric points (34.0\% and 42.0\% relative drops).
 For instructors and benchmark designers, the immediate bottleneck is rubric
 admissibility and independent human-adjudicated validation, not only model
 selection.
@@ -635,11 +709,10 @@ without equivalent protected data.
 
 \section*{AI-use disclosure}
 During manuscript preparation and revision, LLM-based coding and writing
-assistants were used to draft prose edits, compute exact analytical confidence
-intervals from the reported appendix counts, and generate the vector LaTeX
-figures.
+assistants were used to draft prose edits, check reported summary tables, and
+generate the vector LaTeX figures.
 All scientific claims, numerical transcriptions, and citations remain the
-responsibility of the authors, pending final coauthor review.
+responsibility of the authors.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

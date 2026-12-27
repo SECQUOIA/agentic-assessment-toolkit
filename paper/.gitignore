@@ -8,6 +8,8 @@ build/
 *.log
 *.out
 *.pdf
+*.run.xml
+*.bcf
 *.synctex.gz
 *.toc
 figures/*.aux
