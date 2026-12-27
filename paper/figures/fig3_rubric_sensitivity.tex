@@ -1,0 +1,110 @@
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.45\textwidth,
+  height=6.2cm,
+  ybar,
+  bar width=6.0pt,
+  enlarge x limits=0.17,
+  ymin=-6.9, ymax=2.5,
+  ytick={-6, -4, -2, 0, 2},
+  xtick=data,
+  symbolic x coords={OL,OT,OS,RL,RT},
+  xticklabels={Luna\\(Obj.), Terra\\(Obj.), Sonnet\\(Obj.), Luna\\(Restr.), Terra\\(Restr.)},
+  x tick label style={align=center, font=\scriptsize},
+  ylabel={Variant minus detailed rubric (rubric pts)},
+  title={(a) Key error vs. restrictive rule},
+  title style={font=\small\bfseries, yshift=1pt},
+  label style={font=\footnotesize},
+  yticklabel style={font=\scriptsize},
+  ymajorgrids=true,
+  grid style={draw=figGrid, line width=0.4pt},
+  axis line style={draw=figSlate},
+  extra y ticks={0},
+  extra y tick labels={},
+  extra y tick style={grid=major, grid style={draw=figNavy!70, line width=0.6pt}},
+  legend style={
+    at={(0.03,0.03)}, anchor=south west,
+    font=\scriptsize, draw=figBorder, fill=white, fill opacity=0.92,
+    text opacity=1, inner sep=2.5pt
+  },
+]
+  \addplot[fill=figOrange!85, draw=figOrange!95!black, line width=0.4pt] coordinates {
+    (OL, 0.00)
+    (OT, 0.40)
+    (OS, 0.00)
+    (RL, -5.75)
+    (RT, -4.50)
+  };
+  \addlegendentry{Affected criteria}
+
+  \addplot[fill=figBlue!70, draw=figBlue!90!black, line width=0.4pt] coordinates {
+    (OL, 1.00)
+    (OT, 0.30)
+    (OS, 0.10)
+    (RL, 0.68)
+    (RT, 0.00)
+  };
+  \addlegendentry{Unaffected drift}
+
+  \draw[figBorder, dashed, line width=0.7pt]
+    (rel axis cs:0.60,0.03) to (rel axis cs:0.60,0.97);
+  \node[font=\fontsize{5.8}{6.8}\selectfont, text=figSlate, anchor=north west]
+    at (rel axis cs:0.04,0.97) {Obj.: 9 pts (key error)};
+  \node[font=\fontsize{5.8}{6.8}\selectfont, text=figSlate, anchor=north east]
+    at (rel axis cs:0.97,0.97) {Restr.: 18.75 pts};
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={($(panelA.east)+(1.55cm,0)$)},
+  anchor=west,
+  width=0.45\textwidth,
+  height=6.2cm,
+  ybar,
+  bar width=5.6pt,
+  enlarge x limits=0.14,
+  ymin=-6.2, ymax=10.2,
+  ytick={-6, -4, -2, 0, 2, 4, 6, 8},
+  xtick=data,
+  symbolic x coords={LA,LB,LC,SA,SB,SC},
+  xticklabels={Luna\\A, Luna\\B, Luna\\C, Son.\\A, Son.\\B, Son.\\C},
+  x tick label style={align=center, font=\scriptsize},
+  ylabel={Coarse minus detailed rubric (points)},
+  title={(b) Coarse historical scheme vs. snapping},
+  title style={font=\small\bfseries, yshift=1pt},
+  label style={font=\footnotesize},
+  yticklabel style={font=\scriptsize},
+  ymajorgrids=true,
+  grid style={draw=figGrid, line width=0.4pt},
+  axis line style={draw=figSlate},
+  extra y ticks={0},
+  extra y tick labels={},
+  extra y tick style={grid=major, grid style={draw=figNavy!70, line width=0.6pt}},
+  legend style={
+    at={(0.5,0.97)}, anchor=north, legend columns=2,
+    font=\fontsize{6.2}{7.2}\selectfont, draw=figBorder, fill=white, fill opacity=0.95,
+    text opacity=1, inner sep=2.2pt, column sep=4pt
+  },
+]
+  \addplot[fill=figMuted!85, draw=figSlate, line width=0.4pt] coordinates {
+    (LA, -2.10)
+    (LB, -0.78)
+    (LC, -1.19)
+    (SA, -2.20)
+    (SB, 0.20)
+    (SC, -2.23)
+  };
+  \addlegendentry{Levels only (snapped)}
+
+  \addplot[fill=figTeal!82, draw=figTeal!95!black, line width=0.4pt] coordinates {
+    (LA, 6.75)
+    (LB, 2.27)
+    (LC, -2.31)
+    (SA, 6.40)
+    (SB, 3.35)
+    (SC, -4.92)
+  };
+  \addlegendentry{Regraded (coarse)}
+\end{axis}
+\end{tikzpicture}

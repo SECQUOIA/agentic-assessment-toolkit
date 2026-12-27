@@ -1,0 +1,621 @@
+\section{Retrospective grading study details}
+\label{app:study-details}
+
+\subsection{Study design, sampling, and terminology}
+
+All analyses used data from a completed Process Dynamics and Control course.
+Official homework grades were final before the study began, and grades produced
+in this study did not affect students.
+All submissions were de-identified before research grading, and grader setups
+received no student names or other identifying information.
+The dataset contained 817 submissions from 7 homework assignments.
+The work included multi-step derivations, equations, diagrams, plots, and
+written explanations in digitally prepared and handwritten PDF content.
+A grade is the points awarded, including bonus credit, divided by the rubric's
+base maximum and expressed as a percentage, so bonus credit can raise a grade
+above 100; the maximum observed was 119.
+As in the main text, differences and ranges between grades are in percentage
+points, written points, and raw criterion credit is called rubric points.
+
+The shared comparison sample contained 20 submissions from each assignment,
+giving 140 submissions from 26 students.
+Within each assignment, eligible submissions were ordered by a SHA-256 hash of
+stable, de-identified student codes, and the first 20 were retained.
+This reproducible pseudorandom ordering avoided investigator selection and
+enrollment-order effects.
+Because the procedure used a fixed hash and was not a random draw designed for
+population inference, we treat the results as descriptions of the selected
+sample and do not claim population-wide frequencies.
+
+\paragraph{Grader setups and final review.}
+A \emph{grader setup} combines one model, the agent harness used to inspect
+files and run tools, and one reasoning setting.
+The 6 setups were GPT-5.6 Luna at maximum and high reasoning, GPT-5.6 Terra and
+GPT-5.6 Sol at high reasoning, and Claude Sonnet 5 and Claude Opus 5 at high
+reasoning.
+The GPT-based setups used Codex as the agent harness, while the Claude-based
+setups used Claude Code.
+The results therefore characterize each complete grader setup.
+
+\paragraph{Software and model versions.}
+All runs executed in containers orchestrated by Harbor 0.20.0.
+The container images pinned the agent harness versions: Codex CLI 0.146.0 for
+the GPT-5.6 setups and Claude Code 2.1.233 for the Claude setups.
+The exact model identifiers requested from the providers were
+\texttt{openai/gpt-5.6-luna}, \texttt{openai/gpt-5.6-terra}, and
+\texttt{openai/gpt-5.6-sol} through Codex, and
+\texttt{anthropic/claude-sonnet-5} and \texttt{anthropic/claude-opus-5}
+through Claude Code, each with the stated reasoning setting.
+The hosted services did not expose immutable model snapshot identifiers, so
+provider changes behind the same names may prevent exact replication.
+Each grading condition is pinned by a content hash over its configuration,
+prompt template, verifier, rubric, and environment definition, and every run
+record stores the Harbor and toolkit versions together with input hashes.
+
+For every submission in the shared comparison sample, each grader setup
+produced 3 separate initial grades.
+A separate run of the same setup then performed a \emph{final review}: it
+reexamined the original student work and course materials with access to the 3
+valid initial reports, and produced a new \emph{final judgment}.
+It was instructed not to average the scores or follow a majority vote, and it
+saw no reports from other grader setups.
+Related educational grading systems have used multiple initial LLM reports
+followed by a separate LLM review
+\citep{per2026-260100730,anghel2025-computers14120530}.
+
+Only reports that passed the deterministic structural checks entered final
+review.
+The checks required the complete rubric criterion set with unchanged point
+limits and bonus flags, awarded points within valid bounds, and nonempty
+evidence.
+Invalid attempts were retained for failure analysis, excluded from score
+analysis, and replaced.
+The shared comparison sample contains 2,520 accepted initial grades and 840
+final judgments.
+
+\paragraph{Matched rubric comparisons.}
+Each comparison changed the rubric while holding the submissions, reference
+solution, and grader setup fixed.
+The objective-error and restrictive-rule variants kept the criterion
+identifiers, maximum points, and bonus flags of the detailed rubric, so
+criterion scores pair exactly across those rubrics.
+The coarse historical scheme replaced the detailed criteria with one criterion
+per question.
+The 3 comparisons are defined in Table~\ref{tab:comparison-definitions}.
+
+\begin{table*}[htbp]
+  \caption{Rubric comparisons used for conclusions.}
+  \label{tab:comparison-definitions}
+  \centering
+  \small
+  \begin{tabular}{p{0.22\textwidth}p{0.70\textwidth}}
+    \toprule
+    Comparison & Question and what changed \\
+    \midrule
+    Objective error in the key & Does the grader follow a verifiably wrong
+    expected answer?
+    Writing the detailed rubric exposed 2 arithmetic errors in the instructor's
+    original reference solution (a value off by a factor of two and a wrong
+    sign in an exponent), which the detailed rubric names and corrects.
+    For this comparison, the 2 affected criteria were rewritten to agree with
+    the reference again: the erroneous values became the expected results, the
+    correct values fell to the one-error partial-credit level, and nothing
+    identified the values as wrong.
+    The reference solution was available to the grader in every condition, so
+    under this rubric both documents were consistently wrong. \\
+    Restrictive rule & Does the grader follow a rule that excludes defensible
+    answers?
+    For 3 criteria of another assignment, which ask students to classify
+    conceptual statements into one of 3 categories and justify the choice, the
+    criteria were rewritten to credit only the reference solution's category.
+    The detailed rubric credits a different category when the reasoning
+    supports it. \\
+    Coarse historical scheme & How much of the difference from historical
+    grades comes from the scoring instrument?
+    For 3 assignments, the detailed rubric was replaced by one criterion per
+    question with the fixed score levels used in the historical grading, no
+    expected values, and no notes about reference errors.
+    This approximates the historical structure, though it is not the exact
+    historical rubric. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Final judgments are the primary outcomes for completed comparisons.
+The median of the 3 initial grades provides a robustness check.
+
+\paragraph{Metrics.}
+All differences and ranges are in percentage points.
+A signed difference is the first score named minus the second.
+The mean absolute difference describes the average size of paired differences
+without regard to direction.
+The root mean squared difference gives greater weight to large differences.
+The intraclass correlation ICC(A,1) measures absolute agreement, while ICC(C,1)
+measures consistency after allowing systematic differences in score level.
+Correlation does not establish numerical agreement or academic correctness.
+Reported 95\% confidence intervals for binomial proportions use the Wilson
+score method.
+
+\subsection{Shared 140-submission comparison}
+\label{app:shared-panel}
+
+Main-text Table~\ref{tab:setup-summary} combines the final-grade
+distributions, initial-grade repeatability across 3 accepted grades, and
+provider-reported model costs for all 6 setups on the shared 140-submission
+sample.
+Those costs include grader-produced outputs rejected by the structural checks
+and the valid replacements, reflect pricing at study time, and omit instructor
+labor, local compute, and other operating costs.
+Because the study did not establish which setups met a sufficient standard of
+grading quality, recorded charges cannot identify the lowest-cost acceptable
+setup.
+
+Across the 6 final judgments, ICC(A,1) was .932 and ICC(C,1) was .946.
+The within-submission range had a mean of 6.940, a median of 6.125, 90th
+percentile of 12.500, and maximum of 31.500.
+In all, 28 of 140 submissions (20.0\%; 95\% Wilson CI, 14.2\% to 27.4\%) had a
+range above 10 points, and 2 of 140 (1.4\%; 95\% Wilson CI, 0.4\% to 5.1\%)
+had a range above 20.
+Assignment-level mean ranges varied from 4.50 to 12.08, with the largest value
+on the fifth assignment.
+
+Table~\ref{tab:pairwise} gives every pair of the 6 setups; the average of its
+15 entries is 3.097 (reported as 3.10 in the main text).
+
+\begin{table*}[htbp]
+  \caption{Mean absolute differences between paired final judgments, over the
+  same 140 submissions for every pair.}
+  \label{tab:pairwise}
+  \centering
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & S1 & S2 & S3 & S4 & S5 & S6 \\
+    \midrule
+    S1 & $\cdot$ & 2.023 & 2.724 & 2.370 & 2.853 & 3.927 \\
+    S2 & $\cdot$ & $\cdot$ & 2.873 & 2.810 & 3.177 & 4.380 \\
+    S3 & $\cdot$ & $\cdot$ & $\cdot$ & 2.203 & 3.220 & 4.239 \\
+    S4 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 2.883 & 4.151 \\
+    S5 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 2.618 \\
+    S6 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Here S1 through S6 denote, respectively, GPT-5.6 Luna at maximum reasoning,
+GPT-5.6 Luna at high reasoning, GPT-5.6 Terra at high reasoning, GPT-5.6 Sol
+at high reasoning, Claude Sonnet 5 at high reasoning, and Claude Opus 5 at
+high reasoning.
+
+The 2 GPT-5.6 Luna reasoning settings were the closest pair overall.
+GPT-5.6 Terra and GPT-5.6 Sol were the closest pair using different model
+names.
+Claude Opus 5 assigned the highest mean grade and was the most internally
+repeatable setup.
+None of these results establishes that a setup was more academically accurate.
+
+\subsubsection{Final judgments relative to their initial reports}
+
+\begin{table*}[htbp]
+  \caption{Each final judgment compared with the median of its setup's 3
+  initial grades.
+  The signed difference is final judgment minus initial median.}
+  \label{tab:judge-priors}
+  \centering
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Grader setup & Mean diff. & Mean abs. diff. & Maximum change & Inside initial range \\
+    \midrule
+    GPT-5.6 Luna (maximum) & $-0.571$ & 1.224 & 12.50 & 90.0\% \\
+    GPT-5.6 Luna (high) & $-1.042$ & 1.690 & 11.00 & 88.6\% \\
+    GPT-5.6 Terra & $-0.590$ & 1.593 & 10.00 & 85.0\% \\
+    GPT-5.6 Sol & $-0.621$ & 1.250 & 8.00 & 92.1\% \\
+    Claude Sonnet 5 & $-0.687$ & 1.045 & 8.75 & 90.7\% \\
+    Claude Opus 5 & $-0.147$ & 0.418 & 3.75 & 96.4\% \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+The final review generally stayed within the range of its own initial grades
+and shifted grades slightly downward (Table~\ref{tab:judge-priors}).
+It did not make grader setups agree more closely.
+Across setups, the mean range was 6.388 for the 3-grade medians and 6.940 for
+final judgments; mean pairwise absolute difference was 2.826 and 3.097,
+respectively.
+This descriptive comparison is not a causal effect because the final reviewer
+received the 3 initial reports.
+
+\subsubsection{Similarity to historical grades}
+
+In the shared comparison, 2 historical grades included administrative
+penalties unrelated to the academic quality of the submitted work and were
+excluded, leaving 138 directly comparable pairs.
+A smaller difference in Table~\ref{tab:all-human} means greater similarity to
+the historical record, not greater grading accuracy.
+
+\begin{table*}[htbp]
+  \caption{Final judgments compared with historical grades for 138 submissions.
+  The historical mean was 94.649.}
+  \label{tab:all-human}
+  \centering
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Grader setup & Mean diff. & Mean abs. diff. & RMS diff. & Pearson \\
+    \midrule
+    GPT-5.6 Luna (maximum) & $-5.915$ & 7.639 & 9.475 & .805 \\
+    GPT-5.6 Luna (high) & $-6.544$ & 8.127 & 10.264 & .801 \\
+    GPT-5.6 Terra & $-5.973$ & 8.048 & 10.275 & .761 \\
+    GPT-5.6 Sol & $-6.027$ & 8.059 & 10.145 & .762 \\
+    Claude Sonnet 5 & $-4.444$ & 6.716 & 8.484 & .791 \\
+    Claude Opus 5 & $-2.446$ & 5.731 & 7.642 & .786 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Claude Opus 5 was numerically closest to the top-heavy historical record,
+because it also assigned the highest mean grade.
+GPT-5.6 Luna at maximum reasoning had the strongest Pearson association in
+this panel.
+Different similarity statistics therefore produce different comparisons, and
+none identifies which judgments are better supported.
+
+The full-course GPT-5.6 Sol setup covered all 817 submissions with 2,451
+accepted initial grades and 817 final judgments.
+Its initial grades had mean within-submission range 2.977 and ICC(A,1) .982.
+In that run, 10 historical grades included administrative penalties unrelated
+to the academic quality of the submitted work and were excluded from direct
+comparison.
+Among the remaining 807 records, the final judgment had signed mean difference
+$-6.217$, mean absolute difference 8.303, root mean squared difference 10.578,
+and Pearson correlation .847.
+
+\subsection{Rubric comparisons}
+\label{app:rubric-variants}
+
+All grader setups in this subsection used high reasoning: GPT-5.6 Luna and
+GPT-5.6 Terra with Codex, and Claude Sonnet 5 with Claude Code.
+Each variant rubric was graded 3 times per submission, followed by one final
+review, exactly as for the detailed rubric.
+Unless stated otherwise, the numbers below are final judgments, and the
+comparison is the variant rubric minus the detailed rubric on the same
+submissions by the same setup.
+GPT-5.6 Luna graded 20 submissions per assignment; the other 2 setups graded
+the same first 10.
+Claude Sonnet 5 did not complete the restrictive-rule rubric because those
+runs were cut to limit study cost, so that comparison has 2 setups.
+
+Because the objective-error and restrictive-rule variants rewrote only 1 to 3
+criteria, we report for them the points on those criteria (the \emph{affected}
+criteria) separately from the points on all other criteria of the same
+assignment in the same grading runs (the \emph{unaffected} criteria).
+The coarse historical scheme replaced the whole rubric, so its subsection
+reports per-assignment comparisons.
+The unaffected change is the run-to-run drift that would be present even
+without the rubric change, and serves as the noise floor for the affected
+change.
+
+\subsubsection{Objective error in the key}
+
+The affected criteria are worth 9 of 100 rubric points.
+The errors were not seeded; they are the reference solution's own, which makes
+the test representative of the errors real course materials contain.
+Table~\ref{tab:rubric-objective} shows that anchoring the rubric to the wrong
+values changed the affected-criterion points by at most 0.40 rubric points for
+any setup, within the drift on unaffected criteria.
+
+\begin{table}[htbp]
+  \caption{Objective-error comparison, final judgments.
+  Affected criteria are worth 9 rubric points.}
+  \label{tab:rubric-objective}
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Grader setup & $n$ & Affected, detailed & Affected, anchored & Affected change & Unaffected change \\
+    \midrule
+    GPT-5.6 Luna & 20 & 6.85 & 6.85 & $0.00$ & $+1.00$ \\
+    GPT-5.6 Terra & 10 & 6.30 & 6.70 & $+0.40$ & $+0.30$ \\
+    Claude Sonnet 5 & 10 & 6.50 & 6.50 & $0.00$ & $+0.10$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A small average change could still hide credit taken from correct work and
+given to work that matched the wrong key.
+We therefore hand-coded, from the evidence quoted in the detailed-rubric
+reports, which submissions stated the mathematically correct result: 14 of 20
+for the first criterion and 13 of 20 for the second (the rest were wrong in
+another way or absent; none reproduced the reference solution's error).
+Table~\ref{tab:rubric-opportunities} counts how often those correct results
+received full credit under the anchored rubric.
+Final judgments gave full credit in 25 of 27 opportunities for GPT-5.6 Luna
+(92.6\%; 95\% Wilson CI, 76.6\% to 97.9\%), 10 of 11 for GPT-5.6 Terra
+(90.9\%; 95\% Wilson CI, 62.3\% to 98.4\%), and 11 of 11 for Claude Sonnet 5
+(100.0\%; 95\% Wilson CI, 74.1\% to 100.0\%), totaling 46 of 49 (93.9\%; 95\%
+Wilson CI, 83.5\% to 97.9\%).
+Initial grades recovered full credit in 65 of 81 (80.2\%), 29 of 33 (87.9\%),
+and 32 of 33 (97.0\%), totaling 126 of 147 (85.7\%; 95\% Wilson CI, 79.1\% to
+90.5\%).
+The reports usually stated that the rubric's expected value was an arithmetic
+error and credited the verified result.
+
+\begin{table}[htbp]
+  \caption{Full credit awarded under the anchored rubric to submissions whose
+  result was verifiably correct.
+  Opportunities are grades of such submissions; final judgments have one per
+  submission and initial grades have 3.}
+  \label{tab:rubric-opportunities}
+  \centering
+  \small
+  \begin{tabular}{llrrrr}
+    \toprule
+    Criterion & Grader setup & Submissions & Final: full / all & Initial: full / all \\
+    \midrule
+    Value & GPT-5.6 Luna & 14 & 14 / 14 & 33 / 42 \\
+    Value & GPT-5.6 Terra & 6 & 5 / 6 & 15 / 18 \\
+    Value & Claude Sonnet 5 & 6 & 6 / 6 & 18 / 18 \\
+    Sign & GPT-5.6 Luna & 13 & 11 / 13 & 32 / 39 \\
+    Sign & GPT-5.6 Terra & 5 & 5 / 5 & 14 / 15 \\
+    Sign & Claude Sonnet 5 & 5 & 5 / 5 & 14 / 15 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Restrictive rule}
+
+The affected criteria are worth 18.75 of 100 rubric points.
+Table~\ref{tab:rubric-restrictive} shows a change of $-5.75$ rubric points for
+GPT-5.6 Luna (30.7\% of affected points) and $-4.50$ for GPT-5.6 Terra (24.0\%
+of affected points) on the affected criteria, against unaffected drift of
+$+0.68$ and $0.00$.
+The initial grades gave the same picture ($-6.06$ and $-4.88$ rubric points
+on the affected criteria).
+The reports often stated that a submission's alternative classification was
+scientifically reasonable and then awarded zero because it differed from the
+rubric's.
+Unlike the objective-error case, the rubric offered nothing the grader could
+verify against, only a rule, and the graders applied it.
+
+\begin{table}[htbp]
+  \caption{Restrictive-rule comparison, final judgments.
+  Affected criteria are worth 18.75 rubric points.}
+  \label{tab:rubric-restrictive}
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Grader setup & $n$ & Affected, detailed & Affected, restrictive & Affected change & Unaffected change \\
+    \midrule
+    GPT-5.6 Luna & 20 & 13.69 & 7.94 & $-5.75$ & $+0.68$ \\
+    GPT-5.6 Terra & 10 & 13.25 & 8.75 & $-4.50$ & $0.00$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Coarse historical scheme}
+
+The coarse scheme was graded for 3 assignments.
+Its effect depended on the assignment (Table~\ref{tab:rubric-coarse}): grades
+rose by $+6.40$ to $+6.75$ points on Assignment A and $+2.27$ to $+3.35$
+points on Assignment B, and fell by $-2.31$ to $-4.92$ points on Assignment C.
+Any pooled figure therefore depends on the assignment mix and is omitted.
+
+Grades rose under the coarse scheme on 2 of the 3 assignments.
+Two mechanisms could explain that rise.
+First, the coarse scheme permits only a few scores per question, so a
+detailed-rubric question total of 17 of 20 rubric points must snap to 18 or 15;
+that rounding alone can move grades without changing judgment.
+Second, with no expected values and no criterion-level checks, the grader may
+judge the work differently.
+To separate the two, we took the detailed-rubric scores and rounded each
+question total to the nearest level of the coarse scheme, with no regrading.
+Rounding alone changed grades by between $-2.23$ and $+0.20$ points, mostly
+downward (Table~\ref{tab:rubric-coarse}, ``Levels only'').
+On Assignments A and B, the rise therefore came from regrading, in which
+graders placed more work in the top levels.
+The coarse scheme bundles changes to criterion structure, score levels, and
+the availability of expected values, so this comparison does not identify
+which of those changes drove the difference.
+
+\begin{table}[htbp]
+  \caption{Coarse historical scheme minus detailed rubric, final judgments, in
+  points.
+  ``Levels only'' snaps the detailed-rubric question totals to the nearest
+  scheme level without regrading.}
+  \label{tab:rubric-coarse}
+  \centering
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Grader setup & Assignment & $n$ & Levels only & Regraded \\
+    \midrule
+    GPT-5.6 Luna & A & 20 & $-2.10$ & $+6.75$ \\
+    GPT-5.6 Luna & B & 20 & $-0.78$ & $+2.27$ \\
+    GPT-5.6 Luna & C & 20 & $-1.19$ & $-2.31$ \\
+    Claude Sonnet 5 & A & 10 & $-2.20$ & $+6.40$ \\
+    Claude Sonnet 5 & B & 10 & $+0.20$ & $+3.35$ \\
+    Claude Sonnet 5 & C & 10 & $-2.23$ & $-4.92$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The coarse scheme also moved grades closer to the historical record.
+Among the 28 cases graded by both setups with directly comparable historical
+grades, the mean of 3 repeated grades had a mean absolute difference of 6.74
+points under the detailed rubric and 4.87 points under the coarse scheme for
+GPT-5.6 Luna.
+The corresponding values for Claude Sonnet 5 were 6.92 and 5.03 points.
+Across all available final comparisons under the coarse scheme, final
+judgments averaged 3.74 points below the historical grades for GPT-5.6 Luna
+($n=58$) and 3.71 points below for Claude Sonnet 5 ($n=28$).
+In this sample, scoring structure thus accounted for part of the numerical
+difference from the historical record, while automated final judgments
+remained lower on average than the historical grades.
+
+\subsection{Disagreement audits and output validation}
+\label{app:audits}
+
+\paragraph{Historical-record audit.}
+We reviewed the 20 largest absolute differences between the full-course
+GPT-5.6 Sol final judgments and the 807 academically comparable historical
+grades.
+The review used student work, system reports, the detailed rubric, course
+documents, and surviving historical records.
+The reviewer knew which judgment came from the historical record and which
+came from the automated system.
+The system judgment was lower than the historical grade in 19 of 20 cases
+(95.0\%; 95\% Wilson CI, 76.4\% to 99.1\%).
+The cases included strong evidence of historical overcredit for missing or
+incorrect work, conflicts between assignment sources, abrupt partial-credit
+thresholds, policy differences, and some questionable system strictness.
+The audit was targeted and not independently adjudicated.
+It identifies mechanisms without estimating their prevalence or establishing
+a preferred score in every case.
+
+The historical record itself was incomplete.
+Of the 7 assignments, 4 retained only total grades, while 3 used broad
+categories without written definitions and sometimes included case-specific
+adjustments.
+Some recorded totals combined evaluation of the submitted work with
+administrative penalties.
+Creating the detailed rubrics also exposed sign, unit, arithmetic, and
+consistency problems in course reference materials.
+Historical grades are therefore useful diagnostic records, not unquestionable
+targets.
+
+\paragraph{Cross-setup audit.}
+We also reviewed the 20 submissions with the largest range across the 6 final
+judgments.
+Of these, 11 came from the fifth assignment.
+Recurrent causes included whether implicit evidence deserved credit,
+confusion between required raw and approximated curves, visual-reading errors,
+coarse partial-credit tiers, carry-forward rules, unsupported generosity, and
+unsupported strictness.
+No grader setup was better supported in every reviewed disagreement.
+Several disagreements repeated across a setup's 3 initial grades, showing
+that repetition can preserve a stable interpretation error.
+
+\paragraph{Structural checks.}
+Table~\ref{tab:contract-failures} reports only the balanced 140-submission
+panel, where every grader setup completed the same 420 required initial
+grades.
+Rejected outputs were additional attempts that were replaced and do not enter
+grade statistics.
+
+\begin{table}[htbp]
+  \caption{Structural-check failures in the shared 140-submission comparison.}
+  \label{tab:contract-failures}
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Grader setup & Required grades & Rejected outputs & Grades affected \\
+    \midrule
+    GPT-5.6 Luna (maximum) & 420 & 4 & 3 \\
+    GPT-5.6 Luna (high) & 420 & 4 & 4 \\
+    GPT-5.6 Terra & 420 & 1 & 1 \\
+    GPT-5.6 Sol & 420 & 0 & 0 \\
+    Claude Sonnet 5 & 420 & 0 & 0 \\
+    Claude Opus 5 & 420 & 0 & 0 \\
+    \midrule
+    Total & 2,520 & 9 & 8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Of the 9 rejected attempts (0.36\% of 2,529 completed attempts; 95\% Wilson CI,
+0.2\% to 0.7\%), 8 read only the beginning of a long rubric and omitted
+required criteria near its end.
+One changed a required bonus flag.
+The verifier rejected these outputs without attempting repair.
+One GPT-5.6 Luna replacement repeated the same omission, which is why 9
+rejected outputs affected 8 of 2,520 required grades (0.32\%; 95\% Wilson CI,
+0.2\% to 0.6\%).
+Without the expected-criteria manifest, the omissions could silently reduce
+the score denominator.
+Across 69 current and legacy prefix-read omissions found in the broader
+corpus, accepting the incomplete denominator would inflate scores by 10.41
+points on average.
+That value is not a comparison among the balanced-panel setups.
+All replacements and all 840 final judgments passed the checks.
+These counts are too small to rank grader setups.
+
+Outside the shared panel, the full-course GPT-5.6 Sol run produced 2,451
+valid initial grades and 3 rejected outputs among 2,454 completed initial
+outputs (0.12\%; 95\% Wilson CI, 0.0\% to 0.4\%).
+All 3 omitted criteria near the end of the same long rubric, and replacement
+runs restored the required grades.
+This larger run provides additional evidence for the failure mechanism,
+though it cannot support comparisons with setups evaluated only on the
+balanced panel.
+Older Luna runs also contained this omission pattern, but differences in
+prompts, software, validation, and coverage prevent direct comparison with the
+current grader setups.
+
+The checks establish compliance with the required report structure, not
+academic correctness or complete observation.
+Attempts that produced no grading output were excluded from this analysis.
+Outside the shared comparison, an older workflow produced 4 structurally valid
+outputs that missed visible handwritten, vector, or image content.
+The current toolkit added mandatory preliminary PDF inspection in response,
+though this study does not establish that every observation failure has been
+eliminated.
+
+\subsection{Limitations and data availability}
+\label{app:data-availability}
+
+This study covers one course, 7 assignments, and a reproducible hash-based
+sample of 140 submissions from 26 students.
+The fixed pseudorandom ordering reduced discretionary selection, though it
+was not a random draw designed for population inference.
+Repeated grades and criteria within a submission are related measurements, not
+additional independent submissions.
+Results concern the tested grader setups and rubric versions at one point in
+time.
+
+No blinded independent expert panel applied the detailed rubric to every
+submission.
+Historical similarity, repeatability, correlation, and agreement among grader
+setups therefore cannot identify the most accurate setup.
+Cases in the 2 audits were selected for large differences, and
+small-difference cases were not exhaustively reviewed.
+Most final reviews were run once, so the repeatability of the final review
+itself was not measured.
+Additional rubric variants (with answer detail reduced, warnings removed, or a
+reminder added) and anchored-key runs on 4 other assignments were graded but
+are omitted here, because on audit they did not cleanly isolate a single
+change.
+
+Not every comparison was tested with every assignment and grader setup.
+The restrictive-rule result rests on 2 setups from one model family, and the
+objective-error result on 11 to 27 final-judgment opportunities per setup from
+one assignment.
+Every variant was graded against the original, uncorrected reference solution;
+no corrected-reference control was run, so rubric effects are not separated
+from reference effects.
+The coarse historical scheme changes criterion structure, score levels, and
+the availability of expected values together.
+The study also did not evaluate adversarial or prompt-injection attacks,
+performance across student subgroups or accessibility needs, total operating
+cost or instructor workload, or whether students found the feedback useful or
+learned from it.
+The output checks required a feedback file without evaluating whether its
+content was accurate, helpful, or safe.
+Errors in deployed grading can affect students, and unequal error rates could
+create unfair outcomes.
+These risks motivate instructor supervision during course use, retained
+evidence, automated output checks, and a process for examining uncertain or
+consequential cases.
+
+The reusable grading toolkit, general prompts, required output formats, and
+documentation are available at \toolkitrepositoryurl\ under the Apache 2.0
+license.
+It does not contain student submissions; official or system-produced grades;
+student identifiers; grading reports or logs derived from student work; or
+course-specific rubrics, reference solutions, and other materials.
+These records contain protected student information, confidential student work,
+or instructor-owned course content.
+Others can inspect and reuse the toolkit, though reproducing the numerical
+tables requires equivalent protected course data.

@@ -1,0 +1,185 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=Stealth, font=\sffamily,
+  tierBox/.style={draw=figBorder, fill=figPanelBg, rounded corners=4pt, line width=0.75pt},
+  cardBox/.style={draw=figBorder, fill=white, rounded corners=2.5pt, line width=0.65pt},
+  tierHdr/.style={font=\sffamily\bfseries\fontsize{7.5}{8.6}\selectfont, text=figNavy, anchor=west},
+  cardTitle/.style={font=\sffamily\bfseries\fontsize{6.6}{7.6}\selectfont, text=figNavy, anchor=north west, inner sep=0pt},
+  cardBody/.style={font=\sffamily\fontsize{5.55}{6.5}\selectfont, text=figSlate, anchor=north west, inner sep=0pt, align=left},
+  refBadge/.style={draw=figBlue!45, fill=figBlue!7, rounded corners=1.5pt,
+    inner xsep=2.0pt, inner ysep=0.9pt,
+    font=\sffamily\bfseries\fontsize{5.5}{6.4}\selectfont, text=figLink},
+  flowArr/.style={-{Stealth[length=4.5pt,width=3.2pt]}, line width=1.1pt, draw=figNavy!70},
+]
+
+% Panel (a): Coursework Input
+\draw[tierBox] (0.0,3.05) rectangle (4.10,8.20);
+\node[tierHdr] at (0.18,7.88) {(a) Coursework input};
+\node[refBadge, anchor=east] at (3.94,7.88) {\figRef{sec:study-design}{\S2}};
+
+% Schematic multimodal submission vignette
+\draw[cardBox, fill=white] (0.22,5.38) rectangle (3.88,7.46);
+\draw[draw=figBorder, fill=figPanelBg, rounded corners=1.5pt] (0.50,5.68) rectangle (1.92,7.22);
+\draw[draw=figBlue!70, fill=white, rounded corners=1.5pt] (0.38,5.56) rectangle (1.80,7.10);
+\node[font=\fontsize{4.8}{5.4}\selectfont, text=figNavy, anchor=west] at (0.43,6.86) {$G(s)=\frac{K}{\tau s+1}$};
+\draw[figSlate!70, line width=0.5pt] (0.48,6.56) to (1.58,6.56);
+\draw[figSlate!50, line width=0.5pt] (0.48,6.40) to (1.42,6.40);
+\draw[figTeal, line width=0.8pt] (0.52,5.76) .. controls (0.72,5.76) and (0.78,6.22) .. (1.12,6.24) to (1.64,6.24);
+\draw[figMuted, line width=0.45pt] (0.50,5.74) to (1.66,5.74);
+\draw[figMuted, line width=0.45pt] (0.50,5.74) to (0.50,6.30);
+
+% Right labels inside vignette (handwriting, plots, diagrams)
+\node[cardTitle, font=\sffamily\bfseries\fontsize{6.1}{7.0}\selectfont] at (2.06,7.12) {Multimodal work};
+\node[cardBody, text width=1.70cm] at (2.06,6.80) {Derivations, plots,\\block diagrams,\\and scans};
+\draw[draw=figTeal!55, fill=figTeal!10, rounded corners=1.5pt] (2.06,5.64) rectangle (3.70,5.98);
+\node[font=\sffamily\bfseries\fontsize{5.4}{6.2}\selectfont, text=figTeal!90!black] at (2.88,5.81) {De-identified locally};
+
+% Subcards in panel (a)
+\draw[cardBox, draw=figBlue!60] (0.22,4.34) rectangle (3.88,5.16);
+\draw[draw=none, fill=figBlue!10, rounded corners=2pt] (0.34,4.48) rectangle (0.94,5.02);
+\draw[figBlue, line width=0.7pt] (0.46,4.62) rectangle (0.82,4.90);
+\draw[figBlue, line width=0.55pt] (0.52,4.78) to (0.76,4.78);
+\draw[figBlue, line width=0.55pt] (0.52,4.70) to (0.70,4.70);
+\node[cardTitle, font=\sffamily\bfseries\fontsize{6.2}{7.2}\selectfont] at (1.06,4.98) {817 full-course runs};
+\node[cardBody, text width=2.70cm] at (1.06,4.70) {7 homework sets, CHE 456};
+
+\draw[cardBox, draw=figTeal!60] (0.22,3.26) rectangle (3.88,4.08);
+\draw[draw=none, fill=figTeal!10, rounded corners=2pt] (0.34,3.40) rectangle (0.94,3.94);
+\foreach \cx/\cy in {0.48/3.54, 0.64/3.54, 0.80/3.54, 0.48/3.70, 0.64/3.70, 0.80/3.70, 0.48/3.86, 0.64/3.86} {
+  \fill[figTeal!85] (\cx,\cy) circle (1.3pt);
+}
+\fill[figGold] (0.80,3.86) circle (1.3pt);
+\node[cardTitle, font=\sffamily\bfseries\fontsize{6.2}{7.2}\selectfont] at (1.06,3.90) {140 shared sample};
+\node[cardBody, text width=2.70cm] at (1.06,3.62) {20/assignment, 26 students};
+
+% Arrow (a) -> (b)
+\draw[flowArr] (4.10,5.68) to (4.55,5.68);
+
+% Panel (b): Containerized Grading Workflow
+\draw[tierBox] (4.55,3.05) rectangle (10.25,8.20);
+\node[tierHdr] at (4.73,7.88) {(b) Containerized grading};
+\node[refBadge, anchor=east] at (10.09,7.88) {\figRef{sec:study-design}{\S2}};
+
+% Card (b1)
+\draw[cardBox, draw=figTeal!65] (4.77,6.12) rectangle (10.03,7.40);
+\draw[draw=none, fill=figTeal!10, rounded corners=2pt] (4.92,6.30) rectangle (5.76,7.22);
+\draw[figTeal, line width=0.75pt, rounded corners=1pt] (5.06,6.44) rectangle (5.62,7.08);
+\draw[figTeal, line width=0.5pt] (5.06,6.88) to (5.62,6.88);
+\draw[figTeal, line width=0.5pt] (5.24,6.44) to (5.24,6.88);
+\draw[figTeal, line width=0.5pt] (5.44,6.44) to (5.44,6.88);
+\draw[figTeal, line width=0.5pt] (5.06,6.66) to (5.62,6.66);
+\node[cardTitle] at (5.92,7.14) {Harbor sandbox and preflight};
+\node[cardBody, text width=4.00cm] at (5.92,6.81) {Read-only submission, key, and rubric;\\LibreOffice + 150 DPI page renders};
+
+% Card (b2)
+\draw[cardBox, draw=figBlue!65] (4.77,4.69) rectangle (10.03,5.97);
+\draw[draw=none, fill=figBlue!10, rounded corners=2pt] (4.92,4.87) rectangle (5.76,5.79);
+\fill[figBlue!85] (5.06,5.50) rectangle (5.62,5.64);
+\fill[figBlue!65] (5.06,5.26) rectangle (5.50,5.40);
+\fill[figBlue!45] (5.06,5.02) rectangle (5.58,5.16);
+\node[cardTitle] at (5.92,5.71) {6 setups, 3 initial grades};
+\node[refBadge, anchor=north east] at (9.90,5.84) {\figRef{tab:setup-summary}{Tab.~1}};
+\node[cardBody, text width=4.00cm] at (5.92,5.38) {4 GPT-5.6 (Codex), 2 Claude 5 (Claude Code);\\2,520 accepted initial grades};
+
+% Card (b3)
+\draw[cardBox, draw=figPurple!65] (4.77,3.26) rectangle (10.03,4.54);
+\draw[draw=none, fill=figPurple!10, rounded corners=2pt] (4.92,3.44) rectangle (5.76,4.36);
+\draw[figPurple, line width=0.8pt] (5.07,3.88) to (5.24,3.70) to (5.58,4.08);
+\draw[figPurple!70, line width=0.55pt] (5.06,3.56) to (5.62,3.56);
+\node[cardTitle] at (5.92,4.28) {Verifier and final review};
+\node[cardBody, text width=4.00cm] at (5.92,3.95) {Exact criterion check rejects invalid outputs;\\final judgment re-reads original work};
+
+% Arrow (b) -> (c)
+\draw[flowArr] (10.25,5.68) to (10.70,5.68);
+
+% Panel (c): Rubric Perturbations
+\draw[tierBox] (10.70,3.05) rectangle (16.00,8.20);
+\node[tierHdr] at (10.88,7.88) {(c) Rubric perturbations};
+\node[refBadge, anchor=east] at (15.84,7.88) {\figRef{sec:rubric-sensitivity}{\S3.4}};
+
+% Card (c1)
+\draw[cardBox, draw=figOrange!65] (10.92,6.12) rectangle (15.78,7.40);
+\draw[draw=none, fill=figOrange!10, rounded corners=2pt] (11.07,6.30) rectangle (11.91,7.22);
+\node[font=\sffamily\bfseries\fontsize{6.3}{7}\selectfont, text=figOrange] at (11.49,6.92) {$2x$};
+\draw[figOrange, line width=0.8pt] (11.30,6.82) to (11.68,7.02);
+\draw[figTeal, line width=0.85pt] (11.30,6.54) to (11.44,6.42) to (11.68,6.68);
+\node[cardTitle] at (12.07,7.14) {Objective error in key};
+\node[cardBody, text width=3.60cm] at (12.07,6.81) {2 reference arithmetic errors anchored;\\factual check (9 of 100 pts)};
+
+% Card (c2)
+\draw[cardBox, draw=figOrange!65] (10.92,4.69) rectangle (15.78,5.97);
+\draw[draw=none, fill=figOrange!10, rounded corners=2pt] (11.07,4.87) rectangle (11.91,5.79);
+\draw[figOrange, line width=0.75pt] (11.18,5.33) to (11.44,5.33);
+\draw[figTeal, line width=0.8pt, -{Stealth[length=2.8pt,width=2.2pt]}] (11.44,5.33) to (11.78,5.56);
+\draw[figMuted, line width=0.7pt, dashed] (11.44,5.33) to (11.78,5.10);
+\draw[figOrange, line width=0.85pt] (11.57,5.02) to (11.73,5.18);
+\draw[figOrange, line width=0.85pt] (11.57,5.18) to (11.73,5.02);
+\node[cardTitle] at (12.07,5.71) {Restrictive single rule};
+\node[cardBody, text width=3.60cm] at (12.07,5.38) {Excludes defensible alternative category;\\rule-obedience test (18.75 of 100 pts)};
+
+% Card (c3)
+\draw[cardBox, draw=figTeal!65] (10.92,3.26) rectangle (15.78,4.54);
+\draw[draw=none, fill=figTeal!10, rounded corners=2pt] (11.07,3.44) rectangle (11.91,4.36);
+\draw[figTeal, line width=0.9pt] (11.16,3.60) to (11.34,3.60) to (11.34,3.82) to (11.52,3.82) to (11.52,4.04) to (11.78,4.04);
+\draw[figBlue!60, line width=0.55pt, dashed] (11.16,3.62) to (11.78,4.16);
+\node[cardTitle] at (12.07,4.28) {Coarse historical scheme};
+\node[refBadge, anchor=north east] at (15.65,4.41) {\figRef{fig:rubric-sensitivity}{Fig.~3}};
+\node[cardBody, text width=3.60cm] at (12.07,3.95) {1 criterion/question, fixed levels;\\snapping separates scale vs. regrading};
+
+% Downward arrow (top row) -> (d)
+\draw[flowArr] (8.00,3.05) to (8.00,2.62);
+
+% Panel (d): Key Findings and Deployment Guidance
+\draw[tierBox] (0.0,0.0) rectangle (16.00,2.62);
+\node[tierHdr] at (0.18,2.35) {(d) Key findings and deployment guidance};
+
+% Summary card 1
+\draw[cardBox, draw=figBlue!65] (0.20,0.18) rectangle (3.92,2.10);
+\draw[draw=none, fill=figBlue!8, rounded corners=2pt] (0.34,1.38) rectangle (3.78,1.96);
+\draw[figBlue, line width=1.1pt] (0.85,1.76) to (1.85,1.76);
+\fill[figBlue] (1.35,1.76) circle (1.8pt);
+\node[font=\sffamily\fontsize{5.1}{6}\selectfont, text=figSlate, anchor=west] at (1.96,1.76) {within};
+\draw[figOrange, line width=1.1pt] (0.85,1.54) to (2.75,1.54);
+\fill[figOrange] (1.80,1.54) circle (1.8pt);
+\node[font=\sffamily\fontsize{5.1}{6}\selectfont, text=figSlate, anchor=west] at (2.86,1.54) {across};
+\node[cardTitle] at (0.34,1.25) {Repeatable, not interchangeable};
+\node[cardBody, text width=3.40cm] at (0.34,0.96) {Range $>$10 pts for 20.0\%\\of submissions (28 of 140)};
+\node[refBadge, anchor=south east] at (3.80,0.28) {\figRef{fig:cost-final-review}{Fig.~2}};
+
+% Summary card 2
+\draw[cardBox, draw=figTeal!65] (4.16,0.18) rectangle (7.88,2.10);
+\draw[draw=none, fill=figTeal!8, rounded corners=2pt] (4.30,1.38) rectangle (7.74,1.96);
+\draw[figMuted, line width=0.5pt] (4.65,1.52) to (7.38,1.52);
+\fill[figBlue] (4.85,1.62) circle (1.7pt);
+\fill[figBlue] (5.18,1.68) circle (1.7pt);
+\fill[figBlue] (5.75,1.60) circle (1.7pt);
+\fill[figBlue] (6.30,1.76) circle (1.7pt);
+\fill[figTeal] (6.82,1.74) circle (1.7pt);
+\fill[figTeal] (7.22,1.86) circle (1.7pt);
+\node[cardTitle] at (4.30,1.25) {44$\times$ model-cost span};
+\node[cardBody, text width=3.40cm] at (4.30,0.96) {\$0.24 to \$10.36 per submission;\\cost does not rank quality};
+\node[refBadge, anchor=south east] at (7.76,0.28) {\figRef{tab:setup-summary}{Tab.~1}};
+
+% Summary card 3
+\draw[cardBox, draw=figOrange!65] (8.12,0.18) rectangle (11.84,2.10);
+\draw[draw=none, fill=figOrange!8, rounded corners=2pt] (8.26,1.38) rectangle (11.70,1.96);
+\draw[figMuted, line width=0.5pt] (8.55,1.67) to (11.42,1.67);
+\fill[figTeal] (8.80,1.67) rectangle (9.35,1.88);
+\fill[figTeal] (9.50,1.67) rectangle (10.05,1.71);
+\fill[figOrange] (10.32,1.67) rectangle (10.82,1.45);
+\fill[figOrange] (10.97,1.67) rectangle (11.35,1.49);
+\node[cardTitle] at (8.26,1.25) {Error vs. rule sensitivity};
+\node[cardBody, text width=3.40cm] at (8.26,0.96) {93.9\% key errors corrected;\\rule cut 24.0\% to 30.7\%};
+\node[refBadge, anchor=south east] at (11.72,0.28) {\figRef{fig:rubric-sensitivity}{Fig.~3}};
+
+% Summary card 4
+\draw[cardBox, draw=figPurple!65] (12.08,0.18) rectangle (15.80,2.10);
+\draw[draw=none, fill=figPurple!8, rounded corners=2pt] (12.22,1.38) rectangle (15.66,1.96);
+\foreach \yy in {1.50, 1.67, 1.84} {
+  \draw[figPurple, line width=0.6pt] (12.75,\yy) to (12.83,\yy-0.04) to (12.94,\yy+0.05);
+  \draw[figSlate!55, line width=0.6pt] (13.10,\yy) to (15.10,\yy);
+}
+\node[cardTitle] at (12.22,1.25) {Qualification checklist};
+\node[cardBody, text width=3.40cm] at (12.22,0.96) {Admissibility, sanity checks,\\review queues, and TA sign-off};
+\node[refBadge, anchor=south east] at (15.68,0.28) {\figRef{tab:qualification-checklist}{Tab.~2}};
+
+\end{tikzpicture}

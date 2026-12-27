@@ -1,0 +1,120 @@
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.45\textwidth,
+  height=6.2cm,
+  xmode=log,
+  xmin=0.16, xmax=16,
+  xtick={0.25, 0.5, 1, 2, 5, 10},
+  xticklabels={\$0.25, \$0.50, \$1, \$2, \$5, \$10},
+  ymin=1.0, ymax=4.9,
+  ytick={1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5},
+  xlabel={Mean recorded model cost per submission (USD, log scale)},
+  ylabel={Mean initial within-setup range (points)},
+  title={(a) Repeatability versus model cost},
+  title style={font=\small\bfseries, yshift=1pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  grid=major,
+  grid style={draw=figGrid, line width=0.4pt},
+  axis line style={draw=figSlate},
+  legend style={
+    at={(0.03,0.03)}, anchor=south west,
+    font=\scriptsize, draw=figBorder, fill=white, fill opacity=0.92,
+    text opacity=1, inner sep=2.5pt
+  },
+  clip=false,
+]
+  \addplot[
+    only marks, mark=*, mark size=3.1pt,
+    color=figBlue, fill=figBlue,
+  ] coordinates {
+    (0.24, 4.056)
+    (0.39, 3.678)
+    (1.60, 4.260)
+    (4.76, 3.021)
+  };
+  \addlegendentry{GPT-5.6 (Codex)}
+
+  \addplot[
+    only marks, mark=square*, mark size=2.9pt,
+    color=figTeal, fill=figTeal,
+  ] coordinates {
+    (7.01, 3.119)
+    (10.36, 1.624)
+  };
+  \addlegendentry{Claude 5 (Claude Code)}
+
+  \node[font=\scriptsize, text=figNavy, anchor=south west, inner sep=2pt]
+    at (axis cs:0.24,4.11) {Luna (high)};
+  \node[font=\scriptsize, text=figNavy, anchor=north west, inner sep=2pt]
+    at (axis cs:0.39,3.62) {Luna (max)};
+  \node[font=\scriptsize, text=figNavy, anchor=south, inner sep=3pt]
+    at (axis cs:1.60,4.30) {Terra};
+  \node[font=\scriptsize, text=figNavy, anchor=north east, inner sep=2pt]
+    at (axis cs:4.70,2.97) {Sol};
+  \node[font=\scriptsize, text=figNavy, anchor=south east, inner sep=2pt]
+    at (axis cs:7.01,3.20) {Sonnet 5};
+  \node[font=\scriptsize, text=figNavy, anchor=east, inner sep=3pt]
+    at (axis cs:9.8,1.62) {Opus 5};
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={($(panelA.east)+(1.55cm,0)$)},
+  anchor=west,
+  width=0.45\textwidth,
+  height=6.2cm,
+  ybar,
+  bar width=6.0pt,
+  enlarge x limits=0.14,
+  ymin=-1.45, ymax=2.20,
+  ytick={-1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0},
+  xtick=data,
+  symbolic x coords={LH,LM,T,S,So,O},
+  xticklabels={Luna\\(high), Luna\\(max), Terra, Sol, Sonnet\\5, Opus\\5},
+  x tick label style={align=center, font=\scriptsize},
+  ylabel={Points relative to 3-grade median},
+  title={(b) Final judgment vs. initial median},
+  title style={font=\small\bfseries, yshift=1pt},
+  label style={font=\footnotesize},
+  yticklabel style={font=\scriptsize},
+  ymajorgrids=true,
+  grid style={draw=figGrid, line width=0.4pt},
+  axis line style={draw=figSlate},
+  extra y ticks={0},
+  extra y tick labels={},
+  extra y tick style={grid=major, grid style={draw=figNavy!70, line width=0.6pt}},
+  legend style={
+    at={(0.98,0.97)}, anchor=north east,
+    font=\scriptsize, draw=figBorder, fill=white, fill opacity=0.92,
+    text opacity=1, inner sep=2.5pt
+  },
+]
+  \addplot[fill=figOrange!85, draw=figOrange!95!black, line width=0.4pt] coordinates {
+    (LH, -1.042)
+    (LM, -0.571)
+    (T, -0.590)
+    (S, -0.621)
+    (So, -0.687)
+    (O, -0.147)
+  };
+  \addlegendentry{Mean signed shift}
+
+  \addplot[fill=figPurple!80, draw=figPurple!95!black, line width=0.4pt] coordinates {
+    (LH, 1.690)
+    (LM, 1.224)
+    (T, 1.593)
+    (S, 1.250)
+    (So, 1.045)
+    (O, 0.418)
+  };
+  \addlegendentry{Mean abs. difference}
+
+  \node[
+    draw=figBorder, fill=figPanelBg, rounded corners=2pt,
+    font=\fontsize{6.2}{7.2}\selectfont, text=figSlate,
+    align=left, inner sep=2.5pt, anchor=south east
+  ] at (rel axis cs:0.98,0.03) {Cross-setup range:\\6.39 (medians) vs. 6.94 (final)};
+\end{axis}
+\end{tikzpicture}
