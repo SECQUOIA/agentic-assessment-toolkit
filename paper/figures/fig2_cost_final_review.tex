@@ -1,16 +1,17 @@
+\providecommand{\figPanelHeight}{5.6cm}
 \begin{tikzpicture}
 \begin{axis}[
   name=panelA,
   width=0.45\textwidth,
-  height=6.2cm,
+  height=\figPanelHeight,
   xmode=log,
   xmin=0.16, xmax=16,
   xtick={0.25, 0.5, 1, 2, 5, 10},
   xticklabels={\$0.25, \$0.50, \$1, \$2, \$5, \$10},
   ymin=1.0, ymax=4.9,
   ytick={1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5},
-  xlabel={Mean recorded model cost per submission (USD, log scale)},
-  ylabel={Mean initial within-setup range (points)},
+  xlabel={Cost/sub. (USD, log scale)},
+  ylabel={Mean init. range (pts)},
   title={(a) Repeatability versus model cost},
   title style={font=\small\bfseries, yshift=1pt},
   label style={font=\footnotesize},
@@ -61,10 +62,10 @@
 
 \begin{axis}[
   name=panelB,
-  at={($(panelA.east)+(1.55cm,0)$)},
+  at={($(panelA.east)+(1.75cm,0)$)},
   anchor=west,
   width=0.45\textwidth,
-  height=6.2cm,
+  height=\figPanelHeight,
   ybar,
   bar width=6.0pt,
   enlarge x limits=0.14,
@@ -74,7 +75,7 @@
   symbolic x coords={LH,LM,T,S,So,O},
   xticklabels={Luna\\(high), Luna\\(max), Terra, Sol, Sonnet\\5, Opus\\5},
   x tick label style={align=center, font=\scriptsize},
-  ylabel={Points relative to 3-grade median},
+  ylabel={Final vs. median (pts)},
   title={(b) Final judgment vs. initial median},
   title style={font=\small\bfseries, yshift=1pt},
   label style={font=\footnotesize},

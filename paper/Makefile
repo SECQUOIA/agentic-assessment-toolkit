@@ -37,7 +37,7 @@ escape-stage: escape-template figures
 	cp references.bib build/escape/references.bib
 
 escape-check-clean:
-	@python3 -c 'import pathlib, re, sys; tex = pathlib.Path("escape.tex").read_text(encoding="utf-8"); body = tex.split(chr(92) + "begin{document}", 1)[1]; count = body.count(chr(92) + "pending{"); m = re.search(re.escape(chr(92) + "renewcommand{" + chr(92) + "PaperAbstract}{") + "(.*?)" + re.escape("}") + r"\s*" + re.escape(chr(92) + "renewcommand{" + chr(92) + "PaperKeywords}"), tex, re.S); sys.exit("ERROR: could not parse PaperAbstract") if not m else None; clean = m.group(1).replace(chr(92) + "%", "%").replace(chr(92) + chr(36), chr(36)); words = len(clean.split()); print("Abstract word count:", words); sys.exit("ERROR: " + str(count) + " unresolved pending marker(s) in escape.tex") if count else None; sys.exit("ERROR: abstract exceeds 250 words: " + str(words)) if words > 250 else None'
+	@python3 -c 'import pathlib, re, sys; tex = pathlib.Path("escape.tex").read_text(encoding="utf-8"); body = tex.split(chr(92) + "begin{document}", 1)[1]; count = body.count(chr(92) + "pending{"); m = re.search(re.escape(chr(92) + "renewcommand{" + chr(92) + "PaperAbstract}{") + "(.*?)" + re.escape("}") + r"\s*" + re.escape(chr(92) + "renewcommand{" + chr(92) + "PaperKeywords}"), tex, re.S); sys.exit("ERROR: could not parse PaperAbstract") if not m else None; raw = "\n".join(line for line in m.group(1).splitlines() if not line.lstrip().startswith("%")); clean = raw.replace(chr(92) + "%", "%").replace(chr(92) + chr(36), chr(36)); words = len(clean.split()); hyph_words = len(re.findall(r"[A-Za-z0-9]+", re.sub(r"[^A-Za-z0-9\s]", " ", clean))); print("Abstract word count:", words, "(alphanumeric/hyphen-split:", str(hyph_words) + ")"); sys.exit("ERROR: " + str(count) + " unresolved pending marker(s) in escape.tex") if count else None; sys.exit("ERROR: abstract exceeds 250 words: " + str(words)) if words > 250 else None'
 
 escape: escape-stage
 	cd build/escape && lualatex -interaction=nonstopmode -halt-on-error main.tex
@@ -76,8 +76,8 @@ escape-final: escape-check-clean escape-stage
 	cp build/escape/main.pdf build/escape/escape37.pdf
 	@pages=$$(pdfinfo build/escape/escape37.pdf | awk '/^Pages:/ {print $$2}'); \
 		echo "ESCAPE 37 PDF pages: $$pages"; \
-		if [ "$$pages" -lt 5 ] || [ "$$pages" -gt 8 ]; then \
-			echo "ERROR: page count $$pages outside 5 to 8 limit"; exit 1; \
+		if [ -z "$$pages" ] || [ "$$pages" -lt 5 ] || [ "$$pages" -gt 8 ]; then \
+			echo "ERROR: page count $${pages:-empty} outside 5 to 8 limit"; exit 1; \
 		fi
 	rm -f build/escape37-submission.zip build/escape37-submission.docx
 	cd build/escape && zip -r ../escape37-submission.zip main.tex references.bib psepress.sty preprint.cls fonts media

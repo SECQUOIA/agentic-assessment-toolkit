@@ -23,9 +23,7 @@ Within each assignment, eligible submissions were ordered by a SHA-256 hash of
 stable, de-identified student codes, and the first 20 were retained.
 This reproducible pseudorandom ordering avoided investigator selection and
 enrollment-order effects.
-Because the procedure used a fixed hash and was not a random draw designed for
-population inference, we treat the results as descriptions of the selected
-sample and do not claim population-wide frequencies.
+Because the procedure used a fixed hash and was not a random draw, student-clustered bootstrap intervals below quantify descriptive uncertainty conditional on these 7 assignments and 6 tested setups, not population-wide frequencies.
 
 \paragraph{Grader setups and final review.}
 A \emph{grader setup} combines one model, the agent harness used to inspect
@@ -137,8 +135,12 @@ Because submissions, criteria, setups, and repeated trials are clustered and
 audits target extreme tails, we omit independent binomial confidence intervals.
 For shared-panel (26 students) and full-course (147 students) summaries, we
 report 95\% student-clustered percentile bootstrap intervals (10,000 resamples
-of students with replacement, seed 42); for repeated perturbation opportunities
-and extreme-tail audits, we report exact counts and percentages.
+of whole students with replacement, seed 42), carrying all submissions and
+paired setup grades for each sampled student together without fixing the
+20-per-assignment balance so observations are weighted by submission count;
+intervals condition on these 7 assignments and 6 tested setups.
+For repeated perturbation opportunities and extreme-tail audits, we report
+exact counts and percentages.
 
 \subsection{Shared 140-submission comparison}
 \label{app:shared-panel}
@@ -159,11 +161,14 @@ The within-submission range had a mean of 6.940, a median of 6.125, 90th
 percentile of 12.500, and maximum of 31.500.
 In all, 28 of 140 submissions (20.0\%; 95\% student-clustered CI, 13.4\% to
 27.2\%, spanning 18 of 26 students) had a range above 10 points, and 2 of 140
-(1.4\%; 0.0\% to 3.7\%) had a range above 20.
+(1.4\%) had a range above 20.
 Assignment-level mean ranges varied from 4.50 to 12.08, with the largest value
 on the fifth assignment.
 Table~\ref{tab:clustered-cis} summarizes student-clustered 95\% bootstrap
-intervals for the shared 140-submission panel.
+intervals for the shared 140-submission panel, and
+Table~\ref{tab:gauge-rr-sensitivity} presents the two-way random-effects gauge
+R\&R variance components, same-stage initial-grade pairwise MADs, and
+final-judgment sensitivity checks.
 
 \begin{table*}[htbp]
   \caption{Student-clustered 95\% percentile bootstrap intervals (10,000
@@ -179,7 +184,6 @@ intervals for the shared 140-submission panel.
     Metric & Estimate & 95\% student-clustered CI \\
     \midrule
     Share with 6-setup range $>10$ points (\%) & 20.00 & [13.39, 27.21] \\
-    Share with 6-setup range $>20$ points (\%) & 1.43 & [0.00, 3.70] \\
     6-setup final range (points) & 6.940 & [6.066, 7.866] \\
     6-setup 3-grade median range (points) & 6.388 & [5.713, 7.088] \\
     Rerun pairwise MAD, all 6 setups (points) & 2.195 & [1.889, 2.539] \\
@@ -188,15 +192,53 @@ intervals for the shared 140-submission panel.
     Final pairwise MAD, all 15 pairs (points) & 3.097 & [2.703, 3.505] \\
     Final pairwise MAD, 6 GPT-GPT pairs (points) & 2.500 & [2.170, 2.816] \\
     Final pairwise MAD, 1 Claude-Claude pair (points) & 2.618 & [2.125, 3.144] \\
+    Final pairwise MAD, 4 Sonnet-GPT pairs (points) & 3.033 & [2.555, 3.556] \\
+    Final pairwise MAD, 4 Opus-GPT pairs (points) & 4.174 & [3.579, 4.858] \\
     Final pairwise MAD, 8 GPT-Claude pairs (points) & 3.604 & [3.104, 4.132] \\
     Final pairwise MAD, 5 Opus-inclusive pairs (points) & 3.863 & [3.311, 4.486] \\
     Cross-family minus GPT-GPT MAD gap (points) & $+1.103$ & [$+0.747$, $+1.493$] \\
+    Sonnet-GPT minus GPT-GPT MAD gap (points) & $+0.533$ & [$+0.201$, $+0.888$] \\
+    Opus-GPT minus GPT-GPT MAD gap (points) & $+1.674$ & [$+1.198$, $+2.254$] \\
     Opus 5 minus Luna (high) mean shift (points) & $+4.118$ & [$+3.441$, $+4.877$] \\
     Opus 5 minus 4-GPT mean shift (points) & $+3.740$ & [$+3.115$, $+4.448$] \\
     Sonnet 5 minus 4-GPT mean shift (points) & $+1.727$ & [$+1.162$, $+2.329$] \\
     Final minus 3-grade median, 6-setup mean (points) & $-0.610$ & [$-0.857$, $-0.385$] \\
     \bottomrule
   \end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+  \caption{Gauge R\&R ANOVA variance components ($140 \times 6 \times 3 = 2{,}520$
+  initial grades), same-stage initial-grade pairwise MADs, and final-judgment
+  sensitivity checks on the shared 140-submission panel (95\% student-clustered
+  CIs where resampled).}
+  \label{tab:gauge-rr-sensitivity}
+  \centering
+  \scriptsize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lr}
+    \toprule
+    Analysis or component & Estimate (details / 95\% CI) \\
+    \midrule
+    Gauge R\&R ANOVA, all 6 setups & $\sigma_{\mathrm{sub}}=12.18$ (92.8\% var); $\sigma_{\mathrm{GRR}}=3.40$ (7.2\% var, 26.9\% SD) \\
+    GRR variance split, all 6 setups & 54.4\% rerun ($\sigma=2.51$), 14.9\% setup ($\sigma=1.31$), 30.7\% interaction ($\sigma=1.88$) \\
+    Gauge R\&R ANOVA, 4 GPT-5.6 setups & $\sigma_{\mathrm{sub}}=12.62$ (94.2\% var); $\sigma_{\mathrm{GRR}}=3.13$ (5.8\% var, 24.1\% SD) \\
+    GRR variance split, 4 GPT-5.6 setups & 78.7\% rerun ($\sigma=2.78$), 0.0\% setup ($\sigma=0.00$), 21.3\% interaction ($\sigma=1.45$) \\
+    Gauge R\&R, within-assignment centered & $\sigma_{\mathrm{sub}}=9.97$ (89.6\% var); $\sigma_{\mathrm{GRR}}=3.40$ (10.4\% var, 32.3\% SD) \\
+    Initial MAD, between all 15 pairs & 3.264 [2.887, 3.658] \\
+    Initial MAD, 6 GPT-GPT pairs & 2.960 [2.632, 3.296] (gap vs. GPT reruns: $+0.458$ [$+0.312$, $+0.586$]) \\
+    Initial MAD, 1 Claude-Claude pair & 2.608 [2.226, 3.006] \\
+    Initial MAD, 4 Sonnet-GPT pairs & 3.296 [2.867, 3.744] (gap vs. GPT-GPT: $+0.336$ [$+0.100$, $+0.599$]) \\
+    Initial MAD, 4 Opus-GPT pairs & 3.851 [3.325, 4.419] (gap vs. GPT-GPT: $+0.890$ [$+0.558$, $+1.284$]) \\
+    Initial MAD, 8 GPT-Claude pairs & 3.573 [3.117, 4.056] (gap vs. GPT-GPT: $+0.613$ [$+0.362$, $+0.890$]) \\
+    Final, mean-offset removed (all 15 / Cross-8) & 2.934 [2.649, 3.225] / 3.267 [2.966, 3.579] \\
+    Final, mean-offset removed (range / $>10$ pts) & 6.578 [5.903, 7.307] / 15.0\% [9.9\%, 20.3\%] \\
+    Final, 5 setups excluding Opus 5 & range 5.623 [4.864, 6.417]; $>10$ pts: 15.0\% [8.8\%, 21.7\%] \\
+    Final, leave Assignment 5 out ($n=120$) & range 6.085; $>10$ pts: 14.2\% (17/120); cross-family gap $+0.942$ \\
+    Rerun-only 6-draw normal null vs. 1 init./setup & null: range 6.38, $>10$: 6.9\% vs. obs.: range 7.280, $>10$: 21.0\% \\
+    \bottomrule
+  \end{tabular}
+  }
 \end{table*}
 
 Table~\ref{tab:pairwise} gives every pair of the 6 setups; the average of its
@@ -313,13 +355,17 @@ and Pearson correlation .847.
 
 \subsubsection{Full-course GPT-5.6 Luna (high) extension and conditional final-review repeatability}
 
-An August 26 to 27 extension added 3 accepted initial grades and 3 accepted
-final judgments over the exact same 3 fixed prior initial reports on all 817
-submissions (147 students) for GPT-5.6 Luna (high).
+An August 26 to 27, 2026 extension added 2 August 26 final reviews to the
+existing August 18 final review on the 140 shared submissions (all over the
+same 3 fixed prior reports) and completed 3 accepted initial grades and 3
+accepted final judgments over fixed prior reports on the remaining 677
+submissions for GPT-5.6 Luna (high), covering all 817 submissions (147
+students).
 Table~\ref{tab:luna-extension} reports conditional final-review repeatability
-and compares full-course Luna (high) against full-course Sol (high) (list-price
-equivalents: roughly \$0.22 per submission for 3+1 Luna high vs. \$4.40 per
-submission for 3+1 Sol high, a 20-fold gap).
+and compares full-course Luna (high) against full-course Sol (high)
+(list-price equivalents: \$265.60 total for Luna 3+3, scaling to \$177.99 or
+\$0.22 per submission for 3+1, versus \$3,591.71 or \$4.40 per submission for
+Sol 3+1, a 20.2-fold gap).
 
 \begin{table*}[htbp]
   \caption{GPT-5.6 Luna (high) 3+3 extension: conditional final-review
@@ -336,8 +382,8 @@ submission for 3+1 Sol high, a 20-fold gap).
     Luna (high) initial, 140 shared & 140 (26) & 4.056 [3.41, 4.73] & 2.70 [2.27, 3.16] & ICC(A,1) .954; exact 13.6\% \\
     Luna (high) final, 140 shared & 140 (26) & 1.474 [1.17, 1.79] & 0.98 [0.78, 1.19] & ICC(A,1) .990; exact 50.7\% \\
     Luna (high) initial, 817 full & 817 (147) & 4.655 [4.27, 5.15] & 3.10 [2.85, 3.44] & ICC(A,1) .951; exact 12.1\% \\
-    Luna (high) final, 817 full & 817 (147) & 1.687 [1.54, 1.84] & 1.13 [1.02, 1.22] & ICC(A,1) .991; exact 50.8\% \\
-    Sol (high) initial, 817 full & 817 (147) & 2.977 [2.74, 3.23] & 1.99 [1.83, 2.15] & ICC(A,1) .982; exact 28.0\% \\
+    Luna (high) final, 817 full & 817 (147) & 1.687 [1.54, 1.84] & 1.12 [1.02, 1.22] & ICC(A,1) .991; exact 50.8\% \\
+    Sol (high) initial, 817 full & 817 (147) & 2.977 [2.74, 3.23] & 1.98 [1.83, 2.15] & ICC(A,1) .982; exact 28.0\% \\
     Luna 1st final minus Sol final & 817 (147) & $-0.82$ [$-1.09$, $-0.55$] & 2.83 [2.60, 3.08] & ICC .967; $r=.968$; $>10$: 3.3\% \\
     Luna med. final minus Sol final & 817 (147) & $-0.89$ [$-1.15$, $-0.62$] & 2.74 [2.52, 2.97] & ICC .968; $r=.970$; $>10$: 2.8\% \\
     \bottomrule
@@ -345,12 +391,16 @@ submission for 3+1 Sol high, a 20-fold gap).
   }
 \end{table*}
 
-Paired MAD dropped by $-1.72$ points (95\% CI, $-2.15$ to $-1.33$; $-63.6\%$)
-on the 140-submission shared sample and $-1.98$ points ($-2.32$ to $-1.73$;
-$-63.8\%$) across all 817 submissions.
-Because all 3 final reviews saw the exact same 3 prior initial reports, these
-figures measure conditional repeatability of the final-review step itself, not
-end-to-end repeatability from independent initial-grade sets.
+On the identical fixed prior reports, the deterministic 3-grade median has
+rerun MAD 0.00, whereas repeated Luna final reviews still varied by 0.98 points
+on the 140-submission shared sample (95\% CI, 0.78 to 1.19) and 1.12 points
+across all 817 submissions (1.02 to 1.22).
+On the 140 shared submissions, the August 18 versus August 26 final reviews
+showed negligible temporal drift (mean shift $+0.001$ points; MAD 1.02 between
+August 18 and August 26 versus 0.91 within the two August 26 runs).
+Because all 3 final reviews saw the exact same 3 prior initial reports, 0.98
+and 1.12 represent lower bounds on end-to-end repeatability across independent
+initial-grade sets, which was not measured.
 Between Luna (1st final) and Sol (final), 27 of 817 submissions (3.3\%; 95\%
 CI, 2.2\% to 4.5\%) differed by more than 10 points and 0 exceeded 20 points
 (maximum 20.0); with the median of 3 Luna finals, 23 of 817 (2.8\%; 1.7\% to
@@ -411,10 +461,14 @@ points.
 
 A small average change could still hide credit taken from correct work and
 given to work that matched the wrong key.
-We therefore hand-coded, from the evidence quoted in the detailed-rubric
-reports, which submissions stated the mathematically correct result: 14 of 20
-for the first criterion and 13 of 20 for the second (the rest were wrong in
-another way or absent; none reproduced the reference solution's error).
+We therefore hand-coded (authors, from the evidence quoted in the
+detailed-rubric reports without inspecting raw PDFs) which submissions stated
+the mathematically correct result: 14 of 20 for the first criterion and 13 of
+20 for the second (the rest were wrong in another way or absent; none
+reproduced the reference solution's error).
+On the detailed rubric itself, all 49 correct opportunities received full
+credit: 147 of 147 initial grades, 49 of 49 3-grade initial medians, and 49 of
+49 final judgments (100.0\%).
 Table~\ref{tab:rubric-opportunities} counts how often those correct results
 received full credit under the anchored rubric.
 Final judgments gave full credit in 25 of 27 opportunities for GPT-5.6 Luna
@@ -463,11 +517,17 @@ available affected points) on the affected criteria, while unchanged criteria
 shifted by $+0.68$ and $0.00$ rubric points.
 The initial grades gave the same picture ($-6.06$ and $-4.88$ rubric points
 on the affected criteria).
+Across the 3 affected 6.25-point criteria (60 criterion opportunities for Luna
+and 30 for Terra), 13 of 35 Luna and 5 of 19 Terra full-credit responses under
+the detailed rubric dropped directly to zero (24 of 54 and 7 of 24 positive
+responses dropped to zero; 26 Luna responses dropped and 1 increased, while 10
+Terra responses dropped and 0 increased).
 The reports often stated that a submission's alternative classification was
 scientifically reasonable and then awarded zero because it differed from the
 rubric's.
 Unlike the objective-error case, the rubric offered nothing the grader could
-verify against, only a rule, and the graders applied it.
+verify against, only a rule, and the graders followed the prompt instruction
+treating the rubric as sole authority.
 
 \begin{table}[htbp]
   \caption{Restrictive-rule comparison, final judgments.
@@ -588,37 +648,47 @@ No grader setup was better supported in every reviewed disagreement.
 Several disagreements repeated across a setup's 3 initial grades, showing
 that repetition can preserve a stable interpretation error.
 
-\paragraph{Structural checks.}
-Table~\ref{tab:contract-failures} reports only the balanced 140-submission
-panel, where every grader setup completed the same 420 required initial
-grades.
-Rejected outputs were additional attempts that were replaced and do not enter
-grade statistics.
+\paragraph{Structural checks and operational failure accounting.}
+Table~\ref{tab:contract-failures} reports the balanced 140-submission shared
+panel, where every grader setup completed the same 420 required initial grades
+(2,520 required, 2,529 completed outputs, and 2,573 recorded attempts; Harbor
+retries can overwrite certain transient infrastructure errors before recording).
+Rejected outputs and interruptions were additional attempts that were replaced
+and do not enter grade statistics.
 
 \begin{table}[htbp]
-  \caption{Structural-check failures in the shared 140-submission comparison.}
+  \caption{Initial-grade structural-check failures and operational interruptions
+  in the shared 140-submission comparison.}
   \label{tab:contract-failures}
   \centering
   \small
-  \begin{tabular}{lrrr}
+  \begin{tabular}{lrrrrr}
     \toprule
-    Grader setup & Required grades & Rejected outputs & Grades affected \\
+    Grader setup & Recorded & Required & Malformed & API/runtime & Grades affected \\
     \midrule
-    GPT-5.6 Luna (maximum) & 420 & 4 & 3 \\
-    GPT-5.6 Luna (high) & 420 & 4 & 4 \\
-    GPT-5.6 Terra & 420 & 1 & 1 \\
-    GPT-5.6 Sol & 420 & 0 & 0 \\
-    Claude Sonnet 5 & 420 & 0 & 0 \\
-    Claude Opus 5 & 420 & 0 & 0 \\
+    GPT-5.6 Luna (maximum) & 424 & 420 & 4 & 0 & 3 \\
+    GPT-5.6 Luna (high) & 426 & 420 & 4 & 2 & 4 \\
+    GPT-5.6 Terra & 421 & 420 & 1 & 0 & 1 \\
+    GPT-5.6 Sol & 421 & 420 & 0 & 1 & 0 \\
+    Claude Sonnet 5 & 420 & 420 & 0 & 0 & 0 \\
+    Claude Opus 5 & 461 & 420 & 0 & 41 & 0 \\
     \midrule
-    Total & 2,520 & 9 & 8 \\
+    Total & 2,573 & 2,520 & 9 & 44 & 8 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Of the 9 rejected attempts (0.36\% of 2,529 completed attempts), 8 read only
-the beginning of a long rubric and omitted required criteria near its end.
-One changed a required bonus flag.
+Across the shared panel's 2,573 recorded initial attempts, 53 failed (2.06\%
+overall): 9 malformed completed outputs (0.35\% of 2,573 recorded attempts;
+0.36\% of 2,529 completed outputs) and 44 API or runtime interruptions (1.71\%
+of 2,573: 41 failed Claude Opus 5 API errors [8.9\% of 461], comprising 30
+\texttt{UnknownApiError}, 10 \texttt{ApiRateLimitError}, and 1
+\texttt{NetworkConnectionError}, plus 3 Codex \texttt{RuntimeError}s: 2 Luna
+high, 1 Sol).
+Three additional Opus 5 trials raised \texttt{ApiRateLimitError} only after
+writing verifier-accepted reports and therefore enter the 420 accepted grades.
+Of the 9 malformed outputs, 8 read only the beginning of a long rubric and
+omitted required criteria near its end, and 1 changed a required bonus flag.
 The verifier rejected these outputs without attempting repair.
 One GPT-5.6 Luna replacement repeated the same omission, which is why 9
 rejected outputs affected 8 of 2,520 required grades (0.32\%).
@@ -629,36 +699,34 @@ corpus, accepting the incomplete denominator would inflate scores by 10.41
 points on average.
 That value is not a comparison among the balanced-panel setups.
 All 8 affected required grades eventually received valid replacements (after
-the one repeated omission), and all 840 final judgments passed the checks.
+the one repeated omission), and all 840 shared-panel final reviews passed with
+0 malformed outputs and 0 interruptions.
 These counts are too small to rank grader setups.
 
-Outside the shared panel, the full-course GPT-5.6 Sol run produced 2,451
-valid initial grades, 3 malformed completed outputs (0.12\% of 2,454), and 1
-\texttt{RuntimeError}; its final-review runs produced 817 valid judgments and
-368 \texttt{ApiUsageLimitError} quota pauses (0 malformed).
-The full-course GPT-5.6 Luna (high) run (paper snapshot plus August 26 to 27
-extension) produced 2,451 valid initial grades, 34 malformed completed outputs
-(1.37\% of 2,485), and 2 \texttt{RuntimeError}s; its 3-per-submission final
-reviews produced 2,451 valid judgments and 2 malformed completed outputs
-(0.08\% of 2,453).
+Outside the shared panel, the full-course runs (817 submissions, inclusive of
+the 140 shared) provide larger operational counts.
+The full-course GPT-5.6 Sol run produced 2,451 valid initial grades, 3
+malformed completed outputs (0.12\% of 2,454), and 1 \texttt{RuntimeError}; its
+final-review runs produced 817 valid judgments and 368
+\texttt{ApiUsageLimitError} quota-pause trial records out of 1,185 total final
+attempts (31.1\%, all on the 677 non-shared submissions; 0 malformed).
+The full-course GPT-5.6 Luna (high) run (paper snapshot plus August 26 to 27,
+2026 extension) produced 2,451 valid initial grades, 34 malformed completed
+outputs (1.37\% of 2,485), and 2 \texttt{RuntimeError}s; its 3-per-submission
+final reviews produced 2,451 valid judgments, 2 malformed completed outputs
+(0.08\% of 2,453), and 0 interruptions.
 All 3 Sol initial omissions dropped criteria near the end of the same long
 rubric, and replacement runs restored the required grades.
-Across the shared panel's 2,573 total initial attempts (2,520 accepted plus
-53 failures, 2.06\% overall), 44 interruptions occurred alongside the 9
-malformed completed outputs: 41 Claude Opus 5 API errors (30
-\texttt{UnknownApiError}, 10 \texttt{ApiRateLimitError}, and 1
-\texttt{NetworkConnectionError}) and 3 Codex \texttt{RuntimeError}s (2 Luna
-high, 1 Sol).
-This larger run provides additional evidence for the failure mechanism,
-though it cannot support comparisons with setups evaluated only on the
-balanced panel.
+These larger runs provide additional evidence for both failure modes, though
+they cannot support comparisons with setups evaluated only on the balanced
+panel.
 Older Luna runs also contained this omission pattern, but differences in
 prompts, software, validation, and coverage prevent direct comparison with the
 current grader setups.
 
-The checks establish compliance with the required report structure, not
+Structural checks evaluate only completed outputs (2,529 in the shared panel);
+they verify compliance with the required report structure and do not verify
 academic correctness or complete observation.
-Attempts that produced no grading output were excluded from this analysis.
 Outside the shared comparison, an older workflow produced 4 structurally valid
 outputs that missed visible handwritten, vector, or image content.
 The current toolkit added mandatory preliminary PDF inspection in response,

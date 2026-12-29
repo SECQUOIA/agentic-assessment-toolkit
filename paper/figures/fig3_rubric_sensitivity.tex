@@ -1,18 +1,19 @@
+\providecommand{\figPanelHeight}{5.6cm}
 \begin{tikzpicture}
 \begin{axis}[
   name=panelA,
   width=0.45\textwidth,
-  height=6.2cm,
+  height=\figPanelHeight,
   ybar,
   bar width=6.0pt,
   enlarge x limits=0.17,
-  ymin=-6.9, ymax=2.5,
+  ymin=-6.8, ymax=3.2,
   ytick={-6, -4, -2, 0, 2},
   xtick=data,
   symbolic x coords={OL,OT,OS,RL,RT},
   xticklabels={Luna\\(Obj.), Terra\\(Obj.), Sonnet\\(Obj.), Luna\\(Restr.), Terra\\(Restr.)},
   x tick label style={align=center, font=\scriptsize},
-  ylabel={Variant minus detailed rubric (rubric pts)},
+  ylabel={Variant minus detailed (rubric pts)},
   title={(a) Key error vs. restrictive rule},
   title style={font=\small\bfseries, yshift=1pt},
   label style={font=\footnotesize},
@@ -49,28 +50,28 @@
 
   \draw[figBorder, dashed, line width=0.7pt]
     (rel axis cs:0.60,0.03) to (rel axis cs:0.60,0.97);
-  \node[font=\fontsize{5.8}{6.8}\selectfont, text=figSlate, anchor=north west]
-    at (rel axis cs:0.04,0.97) {Obj.: 9 rubric pts};
-  \node[font=\fontsize{5.8}{6.8}\selectfont, text=figSlate, anchor=north east]
-    at (rel axis cs:0.97,0.97) {Restr.: 18.75 rubric pts};
+  \node[font=\fontsize{5.4}{6.2}\selectfont, text=figSlate, anchor=north west, inner sep=1.5pt]
+    at (rel axis cs:0.03,0.97) {Obj.: 9 rubric pts};
+  \node[font=\fontsize{5.4}{6.2}\selectfont, text=figSlate, anchor=north east, inner sep=1.5pt]
+    at (rel axis cs:0.98,0.97) {Restr.: 18.75 pts};
 \end{axis}
 
 \begin{axis}[
   name=panelB,
-  at={($(panelA.east)+(1.55cm,0)$)},
+  at={($(panelA.east)+(1.75cm,0)$)},
   anchor=west,
   width=0.45\textwidth,
-  height=6.2cm,
+  height=\figPanelHeight,
   ybar,
   bar width=5.6pt,
   enlarge x limits=0.14,
-  ymin=-6.2, ymax=10.2,
+  ymin=-6.2, ymax=12.0,
   ytick={-6, -4, -2, 0, 2, 4, 6, 8},
   xtick=data,
   symbolic x coords={LA,LB,LC,SA,SB,SC},
   xticklabels={Luna\\A, Luna\\B, Luna\\C, Son.\\A, Son.\\B, Son.\\C},
   x tick label style={align=center, font=\scriptsize},
-  ylabel={Coarse minus detailed rubric (points)},
+  ylabel={Coarse minus detailed (pts)},
   title={(b) Coarse historical scheme vs. snapping},
   title style={font=\small\bfseries, yshift=1pt},
   label style={font=\footnotesize},
@@ -82,7 +83,7 @@
   extra y tick labels={},
   extra y tick style={grid=major, grid style={draw=figNavy!70, line width=0.6pt}},
   legend style={
-    at={(0.5,0.97)}, anchor=north, legend columns=2,
+    at={(0.52,0.98)}, anchor=north, legend columns=2,
     font=\fontsize{6.2}{7.2}\selectfont, draw=figBorder, fill=white, fill opacity=0.95,
     text opacity=1, inner sep=2.2pt, column sep=4pt
   },
