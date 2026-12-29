@@ -134,8 +134,11 @@ The intraclass correlation ICC(A,1) measures absolute agreement, while ICC(C,1)
 measures consistency after allowing systematic differences in score level.
 Correlation does not establish numerical agreement or academic correctness.
 Because submissions, criteria, setups, and repeated trials are clustered and
-audits target extreme tails, we omit binomial confidence intervals and report
-exact counts and percentages.
+audits target extreme tails, we omit independent binomial confidence intervals.
+For shared-panel (26 students) and full-course (147 students) summaries, we
+report 95\% student-clustered percentile bootstrap intervals (10,000 resamples
+of students with replacement, seed 42); for repeated perturbation opportunities
+and extreme-tail audits, we report exact counts and percentages.
 
 \subsection{Shared 140-submission comparison}
 \label{app:shared-panel}
@@ -154,11 +157,47 @@ setup.
 Across the 6 final judgments, ICC(A,1) was .932 and ICC(C,1) was .946.
 The within-submission range had a mean of 6.940, a median of 6.125, 90th
 percentile of 12.500, and maximum of 31.500.
-In all, 28 of 140 submissions (20.0\%) had a
-range above 10 points, and 2 of 140 (1.4\%)
-had a range above 20.
+In all, 28 of 140 submissions (20.0\%; 95\% student-clustered CI, 13.4\% to
+27.2\%, spanning 18 of 26 students) had a range above 10 points, and 2 of 140
+(1.4\%; 0.0\% to 3.7\%) had a range above 20.
 Assignment-level mean ranges varied from 4.50 to 12.08, with the largest value
 on the fifth assignment.
+Table~\ref{tab:clustered-cis} summarizes student-clustered 95\% bootstrap
+intervals for the shared 140-submission panel.
+
+\begin{table*}[htbp]
+  \caption{Student-clustered 95\% percentile bootstrap intervals (10,000
+  resamples of the 26 students, seed 42) on the shared 140-submission panel.
+  Recorded costs in all tables are API list-price equivalents under
+  subscription OAuth authentication (\texttt{codex-auth-json} and
+  \texttt{claude-oauth-token}).}
+  \label{tab:clustered-cis}
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Metric & Estimate & 95\% student-clustered CI \\
+    \midrule
+    Share with 6-setup range $>10$ points (\%) & 20.00 & [13.39, 27.21] \\
+    Share with 6-setup range $>20$ points (\%) & 1.43 & [0.00, 3.70] \\
+    6-setup final range (points) & 6.940 & [6.066, 7.866] \\
+    6-setup 3-grade median range (points) & 6.388 & [5.713, 7.088] \\
+    Rerun pairwise MAD, all 6 setups (points) & 2.195 & [1.889, 2.539] \\
+    Rerun pairwise MAD, 4 GPT-5.6 setups (points) & 2.502 & [2.130, 2.924] \\
+    Rerun pairwise MAD, 2 Claude 5 setups (points) & 1.581 & [1.368, 1.818] \\
+    Final pairwise MAD, all 15 pairs (points) & 3.097 & [2.703, 3.505] \\
+    Final pairwise MAD, 6 GPT-GPT pairs (points) & 2.500 & [2.170, 2.816] \\
+    Final pairwise MAD, 1 Claude-Claude pair (points) & 2.618 & [2.125, 3.144] \\
+    Final pairwise MAD, 8 GPT-Claude pairs (points) & 3.604 & [3.104, 4.132] \\
+    Final pairwise MAD, 5 Opus-inclusive pairs (points) & 3.863 & [3.311, 4.486] \\
+    Cross-family minus GPT-GPT MAD gap (points) & $+1.103$ & [$+0.747$, $+1.493$] \\
+    Opus 5 minus Luna (high) mean shift (points) & $+4.118$ & [$+3.441$, $+4.877$] \\
+    Opus 5 minus 4-GPT mean shift (points) & $+3.740$ & [$+3.115$, $+4.448$] \\
+    Sonnet 5 minus 4-GPT mean shift (points) & $+1.727$ & [$+1.162$, $+2.329$] \\
+    Final minus 3-grade median, 6-setup mean (points) & $-0.610$ & [$-0.857$, $-0.385$] \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
 
 Table~\ref{tab:pairwise} gives every pair of the 6 setups; the average of its
 15 entries is 3.097 (reported as 3.10 in the main text).
@@ -272,6 +311,51 @@ Among the remaining 807 records, the final judgment had signed mean difference
 $-6.217$, mean absolute difference 8.303, root mean squared difference 10.578,
 and Pearson correlation .847.
 
+\subsubsection{Full-course GPT-5.6 Luna (high) extension and conditional final-review repeatability}
+
+An August 26 to 27 extension added 3 accepted initial grades and 3 accepted
+final judgments over the exact same 3 fixed prior initial reports on all 817
+submissions (147 students) for GPT-5.6 Luna (high).
+Table~\ref{tab:luna-extension} reports conditional final-review repeatability
+and compares full-course Luna (high) against full-course Sol (high) (list-price
+equivalents: roughly \$0.22 per submission for 3+1 Luna high vs. \$4.40 per
+submission for 3+1 Sol high, a 20-fold gap).
+
+\begin{table*}[htbp]
+  \caption{GPT-5.6 Luna (high) 3+3 extension: conditional final-review
+  repeatability on fixed prior reports and full-course 817-submission comparison
+  against GPT-5.6 Sol (high), with 95\% student-clustered bootstrap intervals.}
+  \label{tab:luna-extension}
+  \centering
+  \scriptsize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrr}
+    \toprule
+    Comparison or stage & $n$ (students) & Range or diff. & Pairwise MAD & Agreement \\
+    \midrule
+    Luna (high) initial, 140 shared & 140 (26) & 4.056 [3.41, 4.73] & 2.70 [2.27, 3.16] & ICC(A,1) .954; exact 13.6\% \\
+    Luna (high) final, 140 shared & 140 (26) & 1.474 [1.17, 1.79] & 0.98 [0.78, 1.19] & ICC(A,1) .990; exact 50.7\% \\
+    Luna (high) initial, 817 full & 817 (147) & 4.655 [4.27, 5.15] & 3.10 [2.85, 3.44] & ICC(A,1) .951; exact 12.1\% \\
+    Luna (high) final, 817 full & 817 (147) & 1.687 [1.54, 1.84] & 1.13 [1.02, 1.22] & ICC(A,1) .991; exact 50.8\% \\
+    Sol (high) initial, 817 full & 817 (147) & 2.977 [2.74, 3.23] & 1.99 [1.83, 2.15] & ICC(A,1) .982; exact 28.0\% \\
+    Luna 1st final minus Sol final & 817 (147) & $-0.82$ [$-1.09$, $-0.55$] & 2.83 [2.60, 3.08] & ICC .967; $r=.968$; $>10$: 3.3\% \\
+    Luna med. final minus Sol final & 817 (147) & $-0.89$ [$-1.15$, $-0.62$] & 2.74 [2.52, 2.97] & ICC .968; $r=.970$; $>10$: 2.8\% \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table*}
+
+Paired MAD dropped by $-1.72$ points (95\% CI, $-2.15$ to $-1.33$; $-63.6\%$)
+on the 140-submission shared sample and $-1.98$ points ($-2.32$ to $-1.73$;
+$-63.8\%$) across all 817 submissions.
+Because all 3 final reviews saw the exact same 3 prior initial reports, these
+figures measure conditional repeatability of the final-review step itself, not
+end-to-end repeatability from independent initial-grade sets.
+Between Luna (1st final) and Sol (final), 27 of 817 submissions (3.3\%; 95\%
+CI, 2.2\% to 4.5\%) differed by more than 10 points and 0 exceeded 20 points
+(maximum 20.0); with the median of 3 Luna finals, 23 of 817 (2.8\%; 1.7\% to
+4.1\%) exceeded 10 points.
+
 \subsection{Rubric comparisons}
 \label{app:rubric-variants}
 
@@ -338,27 +422,32 @@ Final judgments gave full credit in 25 of 27 opportunities for GPT-5.6 Luna
 5 (100.0\%), totaling 46 of 49 (93.9\%).
 Initial grades recovered full credit in 65 of 81 (80.2\%), 29 of 33 (87.9\%),
 and 32 of 33 (97.0\%), totaling 126 of 147 (85.7\%).
+The deterministic 3-grade initial median awarded full credit in 46 of 49
+opportunities (93.9\%), exactly matching the final review (46 of 49; 93.9\%):
+44 remained at full credit, 2 gained full credit (both GPT-5.6 Luna on Value),
+2 lost full credit (1 Luna Sign, 1 Terra Value), and 1 stayed below full credit
+(Luna Sign).
 The reports usually stated that the rubric's expected value was an arithmetic
 error and credited the verified result.
 
 \begin{table}[htbp]
   \caption{Full credit awarded under the anchored rubric to submissions whose
   result was verifiably correct.
-  Opportunities are grades of such submissions; final judgments have one per
-  submission and initial grades have 3.}
+  Opportunities are grades of such submissions; final judgments and 3-grade
+  initial medians have one per submission, and initial grades have 3.}
   \label{tab:rubric-opportunities}
   \centering
   \small
   \begin{tabular}{llrrrr}
     \toprule
-    Criterion & Grader setup & Submissions & Final: full / all & Initial: full / all \\
+    Criterion & Grader setup & Submissions & Final: full / all & Init. med.: full / all & Initial: full / all \\
     \midrule
-    Value & GPT-5.6 Luna & 14 & 14 / 14 & 33 / 42 \\
-    Value & GPT-5.6 Terra & 6 & 5 / 6 & 15 / 18 \\
-    Value & Claude Sonnet 5 & 6 & 6 / 6 & 18 / 18 \\
-    Sign & GPT-5.6 Luna & 13 & 11 / 13 & 32 / 39 \\
-    Sign & GPT-5.6 Terra & 5 & 5 / 5 & 14 / 15 \\
-    Sign & Claude Sonnet 5 & 5 & 5 / 5 & 14 / 15 \\
+    Value & GPT-5.6 Luna & 14 & 14 / 14 & 12 / 14 & 33 / 42 \\
+    Value & GPT-5.6 Terra & 6 & 5 / 6 & 6 / 6 & 15 / 18 \\
+    Value & Claude Sonnet 5 & 6 & 6 / 6 & 6 / 6 & 18 / 18 \\
+    Sign & GPT-5.6 Luna & 13 & 11 / 13 & 12 / 13 & 32 / 39 \\
+    Sign & GPT-5.6 Terra & 5 & 5 / 5 & 5 / 5 & 14 / 15 \\
+    Sign & Claude Sonnet 5 & 5 & 5 / 5 & 5 / 5 & 14 / 15 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -544,10 +633,22 @@ the one repeated omission), and all 840 final judgments passed the checks.
 These counts are too small to rank grader setups.
 
 Outside the shared panel, the full-course GPT-5.6 Sol run produced 2,451
-valid initial grades and 3 rejected outputs among 2,454 completed initial
-outputs (0.12\%).
-All 3 omitted criteria near the end of the same long rubric, and replacement
-runs restored the required grades.
+valid initial grades, 3 malformed completed outputs (0.12\% of 2,454), and 1
+\texttt{RuntimeError}; its final-review runs produced 817 valid judgments and
+368 \texttt{ApiUsageLimitError} quota pauses (0 malformed).
+The full-course GPT-5.6 Luna (high) run (paper snapshot plus August 26 to 27
+extension) produced 2,451 valid initial grades, 34 malformed completed outputs
+(1.37\% of 2,485), and 2 \texttt{RuntimeError}s; its 3-per-submission final
+reviews produced 2,451 valid judgments and 2 malformed completed outputs
+(0.08\% of 2,453).
+All 3 Sol initial omissions dropped criteria near the end of the same long
+rubric, and replacement runs restored the required grades.
+Across the shared panel's 2,573 total initial attempts (2,520 accepted plus
+53 failures, 2.06\% overall), 44 interruptions occurred alongside the 9
+malformed completed outputs: 41 Claude Opus 5 API errors (30
+\texttt{UnknownApiError}, 10 \texttt{ApiRateLimitError}, and 1
+\texttt{NetworkConnectionError}) and 3 Codex \texttt{RuntimeError}s (2 Luna
+high, 1 Sol).
 This larger run provides additional evidence for the failure mechanism,
 though it cannot support comparisons with setups evaluated only on the
 balanced panel.
@@ -582,8 +683,10 @@ Historical similarity, repeatability, correlation, and agreement among grader
 setups therefore cannot identify the most accurate setup.
 Cases in the 2 audits were selected for large differences, and
 small-difference cases were not exhaustively reviewed.
-Most final reviews were run once, so the repeatability of the final review
-itself was not measured.
+Conditional final-review repeatability was measured for one setup (GPT-5.6
+Luna high) given fixed prior initial reports; end-to-end repeatability from
+independent initial-grade sets and final-review repeatability for the other 5
+setups were not measured.
 Additional rubric variants (with answer detail reduced, warnings removed, or a
 reminder added) and anchored-key runs on 4 other assignments were graded but
 are omitted here, because on audit they did not cleanly isolate a single
