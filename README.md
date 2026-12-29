@@ -61,7 +61,7 @@ editable mode:
 conda create --name aat python=3.12 pip
 conda activate aat
 
-git clone ANONYMOUS_REPOSITORY_URL
+git clone https://github.com/SECQUOIA/agentic-assessment-toolkit.git
 cd agentic-assessment-toolkit
 python -m pip install -e .
 ```
