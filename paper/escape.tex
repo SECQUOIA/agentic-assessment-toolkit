@@ -1,7 +1,11 @@
 \documentclass[10pt,letterpaper]{article}
 
 \usepackage{psepress}
+\usepackage{orcidlink}
 \addbibresource{references.bib}
+
+\newcommand{\orcidGusev}{\,\raisebox{0.2ex}{\orcidlink{0009-0004-1639-4048}}}
+\newcommand{\orcidBernal}{\,\raisebox{0.2ex}{\orcidlink{0000-0002-8308-5016}}}
 
 \newif\ifsubmission
 \submissionfalse
@@ -11,25 +15,25 @@
   \newcommand{\pending}[1]{\textcolor{PSEBlue}{\textbf{[PENDING: #1]}}}
 \fi
 
-\renewcommand{\PaperTitle}{Repeatable but Not Interchangeable: Evaluating LLM Grading on Authentic Coursework}
+\renewcommand{\PaperTitle}{Automated Grading of Chemical Engineering Homework Assignments with Language Models}
 \renewcommand{\PaperAuthors}{%
-Sergey Gusev\textsuperscript{a} and David E. Bernal Neira\textsuperscript{a,b*}}
+Sergey Gusev\textsuperscript{a}\orcidGusev{} and David E. Bernal Neira\textsuperscript{a,b*}\orcidBernal{}}
 \renewcommand{\PaperAffiliations}{%
 \textsuperscript{a} Purdue University, Davidson School of Chemical Engineering, West Lafayette, Indiana, USA\\
 \textsuperscript{b} King Abdullah University of Science and Technology (KAUST), Physical Science and Engineering Division, Chemical Engineering Program, Thuwal, Saudi Arabia\\
 \textsuperscript{*} Corresponding Author: \href{mailto:dbernaln@purdue.edu}{dbernaln@purdue.edu}}
 \renewcommand{\PaperAbstract}{%
-Automated grading of engineering coursework acts as a measurement system requiring separate evaluation of repeatability, reproducibility, systematic score offsets, and rubric rules.
-We report a retrospective case study of 817 de-identified submissions across 7 Process Dynamics and Control assignments (147 students), with 3 initial grades and a separate final review each.
-Six setups combining model, harness, and reasoning graded a shared 140-submission sample (26 students); GPT-5.6 Sol and GPT-5.6 Luna (high) graded all 817.
-Initial-grade repeatability averaged 2.20 percentage points (mean pairwise absolute difference; 2.50 across GPT-5.6).
-Same-stage cross-setup differences averaged 2.96 points within GPT-5.6 and 3.57 across model-harness families; 6-setup final ranges exceeded 10 points for 20.0\% of submissions (28 of 140; 95\% CI, 13.4\% to 27.2\%) across a 43.9-fold cost span (\$0.24 to \$10.36/submission).
-Given identical prior reports, repeated Luna (high) final reviews still varied by 0.98 points (1.12 across 817 submissions).
-On verifiable reference errors, final review tied the 3-grade median (46 of 49; 93.9\% each, down from 49 of 49), while restrictive rules cut affected scores by 4.50 and 5.75 of 18.75 rubric points.
-Of 2,573 recorded shared initial attempts, 53 failed (2.06\%): 9 malformed outputs (0.35\%) and 44 interruptions (1.71\%).
-Rubric admissibility and independent qualification evidence govern academic quality.}
+Grading chemical engineering homework requires inspecting derivations, plots, diagrams, handwritten scans, and justifications under one rubric.
+We analyze 817 de-identified submissions across 7 Process Dynamics and Control assignments (147 students), with 3 initial grades and a separate final review each.
+Six setups combining model, harness, and reasoning graded 140 shared submissions (26 students); GPT-5.6 Sol and Luna (high) graded all 817.
+Overall agreement was high: 6-setup ICC(A,1) reached 0.932 (ICC(C,1) 0.946), Codex/GPT-5.6 means lay within 0.55 points, and full-course Luna and Sol correlated at $r = 0.968$ (MAD 2.83; 20.2$\times$ cost).
+Initial rerun MAD was 2.20 points (2.50 in GPT-5.6); same-stage cross-setup MAD was 2.96 in-family and 3.57 cross-family.
+Claude setups scored $+1.73$ and $+3.74$ higher, and 6-setup ranges exceeded 10 points for 20.0\% (28/140; 95\% CI, 13.4\% to 27.2\%) across 43.9$\times$ cost (\$0.24 to \$10.36/submission).
+On fixed priors, repeated Luna finals varied by 0.98 points (1.12 on 817) and tied the 3-grade median on verifiable key errors (46/49; 93.9\%), while restrictive rules cut affected scores by 4.50 and 5.75 of 18.75 rubric points.
+Of 2,573 shared initial attempts, 53 failed (2.06\%: 9 malformed, 44 interruptions).
+Rubric admissibility and calibration govern deployment quality.}
 \renewcommand{\PaperKeywords}{%
-Artificial Intelligence, Education, Process Control, Machine Learning, Generative Models, automated grading, LLM-as-a-judge, rubric evaluation}
+Chemical Engineering Education, Process Control, Automated Grading, Large Language Models, Rubrics, Gauge R\&R, Assessment}
 \renewcommand{\PaperCopyrightText}{%
 \textcopyright\ 2027 by the authors. Licensed to PSEcommunity.org and PSE Press. This is an open access article under the creative commons CC-BY-SA licensing terms. Credit must be given to creator and adaptations must be shared under the same terms. See \url{https://creativecommons.org/licenses/by-sa/4.0/}.}
 
@@ -44,20 +48,9 @@ Artificial Intelligence, Education, Process Control, Machine Learning, Generativ
 \psemaketitle
 
 \section{Introduction}
-Grading multi-step engineering coursework requires interpreting derivations, plots, diagrams, handwritten scans, and written justifications across multiple rubric criteria.
-Large language models (LLMs) can apply one procedure across an entire class and preserve structured evidence for staff review, yet an ambiguous rubric or faulty reference solution biases every submission in the same direction.
-An automated grading pipeline can therefore be analyzed like a measurement system familiar to process systems engineers from gauge repeatability and reproducibility studies \cite{burdick2005-gauge-rr}: variation across repeated runs of one setup measures repeatability, variation across different setups measures reproducibility, systematic score shifts against an accepted reference measure bias, and the rubric defines the scoring specification.
-
-Validating such a system is difficult because complex student work supports reasonable differences in interpretation, rubrics cannot enumerate every valid path, and historical human grades contain mistakes.
-Agreement with one historical record and stability across runs characterize consistency; neither establishes that a score follows from the submitted work, the distinction measurement research draws between reliability and validity \cite{debelak2024-vnq63,casabianca2025-250102334}.
-Prior classroom studies show that repeated LLM grading runs can shift individual students' scores \cite{floden2024-berj4069}, exposed graders can be manipulated without satisfying the rubric \cite{chiang2024-bf5535e}, and score-only evaluations miss failures to read handwritten content \cite{sun2026-260200095}.
-Rubric wording and reference correctness also alter a fixed judge's decisions \cite{roy2026-260530803,krumdick2025-250305061}, and tool-using agentic judges do not automatically guarantee accurate or repeatable verification \cite{you2026-260105111,starace2025-250401848,peng2026-260629920}.
-Per\v{s} et al.\ \cite{per2026-260100730} demonstrated multi-stage grading of handwritten engineering exams; here we extend that line of work to a semester-long course by decomposing repeatability, cross-family reproducibility, and systematic score offsets, and by testing matched rubric perturbations alongside deterministic output checks.
-
-In this retrospective case study, we evaluate a containerized grading toolkit on authentic coursework from one completed chemical engineering course (Process Dynamics and Control, CHE 456).
-Because GPT-5.6 models ran inside Codex and Claude 5 models ran inside Claude Code, cross-vendor comparisons test complete grader setups combining model, agent harness, and reasoning setting.
-Figure~\ref{fig:overview} summarizes the coursework input, workflow, rubric perturbations, and core findings.
-This paper makes four contributions: first, we quantify rerun repeatability, same-stage cross-setup reproducibility, and gauge R\&R variance components across a 43.9-fold cost span, showing that systematic score offsets (led by Claude Opus 5) and submission-specific interactions drive letter-grade disagreements; second, we evaluate a separate final-review stage against the deterministic 3-grade initial median and measure its conditional repeatability given fixed prior reports; third, we compare verifiable arithmetic key errors and restrictive admissibility rules under the explicit grading prompt policy; and fourth, we document operational failure modes and map observed risks to controls labeled by implementation type.
+Chemical engineering homework assignments combine Laplace-domain and algebraic derivations, plots, block diagrams, handwritten scans, and written justifications across multiple rubric criteria \cite{fikar2025-teaching-automatic-control-for-chemical,ravi2023-evolving-trends-in-student-assessment}.
+Large language models (LLMs) can apply one grading procedure across an entire class and retain structured feedback for staff review, yet an ambiguous rubric or faulty reference solution propagates across every submission in the same direction.
+An automated grading pipeline can therefore be analyzed like a measurement system familiar to process systems engineers from gauge repeatability and reproducibility (R\&R) studies \cite{burdick2005-gauge-rr}: variation across repeated runs of one setup measures repeatability, variation across setups measures reproducibility, systematic score shifts against a reference measure bias, and the rubric defines the scoring specification.
 
 \begin{figure*}[t]
   \centering
@@ -65,6 +58,17 @@ This paper makes four contributions: first, we quantify rerun repeatability, sam
   \caption{Overview of the retrospective evaluation: (a) CHE 456 multimodal coursework, (b) Harbor workflow, 6 setups, verifier, and final review (Table~\ref{tab:setup-summary}), (c) 3 matched rubric perturbations, and (d) key findings and checklist (Figures~\ref{fig:cost-final-review} and \ref{fig:rubric-sensitivity}, Table~\ref{tab:qualification-checklist}).}
   \label{fig:overview}
 \end{figure*}
+
+Chemical engineering educators have begun evaluating generative AI across core courses, documenting strong performance on recall and textbook templates alongside numerical, unit-conversion, sign, context, and diagram errors on advanced problems \cite{tsai2023-exploring-the-use-of-large,loubet2025-using-large-language-models-for,chakraborty2026-artificial-intelligence-ai-usage-in,reyes2026-first-do-no-harm-a}.
+Faculty and students also emphasize that AI outputs remain opaque on complex tasks and need verification before classroom reliance \cite{lewin2026-generative-ai-in-process-design}.
+Grading presents a distinct reliability and validity problem \cite{casabianca2025-250102334,tahmoorian2026-rubrics-and-objectivity-in-engineering}: even human examiners diverge within rubric discretion \cite{steen2025-treating-engineering-students-equally-without}, motivating structured teaching-assistant calibration \cite{luberti2026-enhancing-feedback-on-continuous-assessments}.
+Prior automated grading studies report rerun score shifts \cite{floden2024-berj4069}, rubric-wording sensitivity \cite{roy2026-260530803}, missed handwritten content \cite{sun2026-260200095}, and 27\% to 46\% binary-grading discrepancies on graduate bioprocess exams \cite{xiao2025-generative-ai-in-graduate-bioprocess}.
+Per\v{s} et al.\ \cite{per2026-260100730} demonstrated multi-stage grading of handwritten engineering exams; here we extend that work to a full chemical engineering course by measuring agreement, repeatability, cross-family offsets, and rubric perturbations alongside deterministic output checks.
+
+In this retrospective case study, we evaluate a containerized grading toolkit on authentic homework assignments from Process Dynamics and Control (CHE 456).
+Because GPT-5.6 models ran inside Codex and Claude 5 models ran inside Claude Code, cross-vendor comparisons test complete grader setups combining model, agent harness, and reasoning setting.
+Figure~\ref{fig:overview} summarizes the coursework input, workflow, rubric perturbations, and core findings.
+This paper makes four contributions: first, we quantify rerun repeatability, same-stage cross-setup agreement, and gauge R\&R variance components across a 43.9-fold cost span, showing high overall agreement (ICC(A,1) = 0.932) alongside cross-family offsets and tail disagreements driven by submission-specific interactions; second, we evaluate a separate final-review stage against the deterministic 3-grade initial median and measure its conditional repeatability given fixed prior reports; third, we compare verifiable arithmetic key errors and restrictive admissibility rules under the explicit grading prompt policy; and fourth, we document operational failure modes and map observed risks to controls labeled by implementation type.
 
 \section{Study Design and System Architecture}
 We analyzed 817 authentic, de-identified submissions from 7 homework assignments in a completed offering of CHE 456.
@@ -82,7 +86,7 @@ Four setups ran inside Codex CLI 0.146.0 (\texttt{openai/}\allowbreak\texttt{gpt
 The 2 Luna setups isolate reasoning setting; the 3 high-reasoning Codex setups vary model under one harness; cross-vendor comparisons couple model and harness, and hosted aliases lack immutable snapshot identifiers.
 
 Every submission received 3 initial grades passing deterministic checks (full criterion set, unchanged limits and bonus flags, finite in-range scores, nonempty evidence); rejected attempts were logged, excluded, and replaced (2,520 accepted initial grades).
-A separate same-setup final review re-read student work, course materials, rubric, and the 3 valid reports to produce one new judgment without averaging or voting \cite{per2026-260100730,anghel2025-computers14120530}.
+A separate same-setup final review re-read student work, course materials, rubric, and the 3 valid reports to produce one new judgment without averaging or voting \cite{per2026-260100730}.
 Subscription OAuth (\texttt{codex-auth-json}, \texttt{claude-oauth-token}) meant recorded \texttt{cost\_usd} figures are list-price equivalents, not API invoices.
 GPT-5.6 Sol also graded all 817 submissions (2,451 initial, 817 final).
 In an August 26 to 27, 2026 extension, GPT-5.6 Luna (high) added 2 final reviews to its August 18 final over the same 3 fixed priors on the 140 shared submissions, plus 3 initial and 3 final reviews over fixed priors on the remaining 677, yielding 817 submissions (147 students).
@@ -118,7 +122,7 @@ Thus, submission-specific interaction, not only constant level shifts, drives la
 Across all 6 final judgments, range averaged 6.94 points (6.07 to 7.87; median 6.13, P90 12.50, max 31.50), exceeding 10 points for 28 of 140 submissions (20.0\%; 13.4\% to 27.2\%, spanning 18 of 26 students) and 20 points for 2 of 140 (1.4\%).
 Under pure empirical rerun noise (6 normal draws using each setup's rerun SD), expected 6-draw range is 6.38 with 6.9\% above 10 points, compared with 7.28 (21.0\% above 10) for 1 initial grade per setup.
 Assignment-level ranges spanned 4.50 to 12.08 points, peaking on Assignment 5; dropping Assignment 5 lowers the 6-setup range to 6.09, the share above 10 points to 14.2\% (17 of 120), and the cross-family gap to $+0.94$ (range across all 7 drops: 14.2\% to 22.5\%).
-Although cross-setup ICC(A,1) reached 0.932 (ICC(C,1) 0.946), individual letter-grade swings exceeding 10 points on 1 in 5 submissions and 1.73 to 3.74-point offsets prevent setups from being interchangeable.
+Although overall cross-setup ICC(A,1) reached 0.932 (ICC(C,1) 0.946), showing strong agreement on class-wide ranking and variance, systematic 1.73 to 3.74-point cross-family offsets and individual swings exceeding 10 points on 1 in 5 submissions motivate calibration and targeted review before substituting one setup for another.
 
 \begin{table*}[t]
   \centering
@@ -196,10 +200,11 @@ Under the coarse scheme (3 assignments), mean-of-3 initial MAD against historica
 Finals rose on Assignment A ($+6.75$, $+6.40$) and B ($+2.27$, $+3.35$) and fell on C ($-2.31$, $-4.92$); rounding detailed question totals without regrading moved grades by $-2.23$ to $+0.20$ points, showing that A and B increases stemmed from regrading, not rounding.
 
 \section{Discussion}
-Viewing automated grading as a measurement system clarifies two lessons for engineering educators.
-First, internal repeatability, low cost, and closeness to one historical record cannot establish validity.
-Under a grading prompt instructing both rubric authority and mathematical verification, graders credited checkable correct work even when both rubric and reference shared an arithmetic error, yet they enforced a restrictive categorical rule against defensible reasoning.
-Second, setup choice matters across and within model-harness families: even within Codex/GPT-5.6 setups, switching setups added a small same-stage increment ($+0.46$ points) and interaction variance (21.3\% of measurement variance), while switching to Claude Code/Claude 5 added 1.73 to 3.74-point systematic offsets and widened cross-family disagreement.
+Viewing automated grading of chemical engineering homework as a measurement system clarifies two lessons for process systems engineering educators.
+First, strong overall agreement (ICC(A,1) = 0.932; full-course $r = 0.968$) shows that current language models can align closely on routine derivations and class-wide rankings, echoing the contrast in chemical engineering benchmarks between structured tasks and open-ended judgment \cite{loubet2025-using-large-language-models-for,chakraborty2026-artificial-intelligence-ai-usage-in,reyes2026-first-do-no-harm-a}.
+Yet internal repeatability, low cost, and closeness to one historical record cannot substitute for rubric admissibility audits and independent verification, consistent with examiner discretion findings and stakeholder concerns in chemical engineering programs \cite{steen2025-treating-engineering-students-equally-without,lewin2026-generative-ai-in-process-design,tahmoorian2026-rubrics-and-objectivity-in-engineering}.
+Under a prompt instructing both rubric authority and mathematical verification, graders credited checkable correct work even when rubric and reference shared an arithmetic error, yet they enforced a restrictive categorical rule against defensible reasoning.
+Second, setup choice matters across and within model-harness families: switching within Codex/GPT-5.6 added a small same-stage increment ($+0.46$ points) and interaction variance (21.3\% of measurement variance), while switching to Claude Code/Claude 5 added 1.73 to 3.74-point systematic offsets and widened tail disagreements, echoing human teaching-assistant calibration needs \cite{luberti2026-enhancing-feedback-on-continuous-assessments}.
 For score aggregation alone, the deterministic 3-grade initial median is cheaper, avoids conditional final-review variance (0.98 to 1.12 points), and showed no accuracy disadvantage on verifiable reference errors.
 The separate final-review stage is retained to synthesize unified criterion justifications, generate student-facing feedback, and flag outside-range medians for staff triage, functions that remain to be validated directly.
 Controlled qualification studies should cross models across harnesses where supported, adjudicate a stratified subset blindly with multiple qualified instructors under one detailed rubric, and measure instructor review time alongside model charges.
@@ -237,10 +242,11 @@ Case-level prose justifications and protected student files reside outside the p
 Finally, total instructor workload, prompt-injection resistance, subgroup fairness, accessibility impacts, and generated feedback quality were not evaluated.
 
 \section{Conclusion}
-Across 817 submissions from one chemical engineering course and 6 setups on 140 shared submissions (recorded cost \$0.24 to \$10.36/submission, 43.9$\times$), same-stage initial MAD was 2.96 within GPT-5.6 (vs. 2.50 rerun; gap $+0.46$) and 3.57 across families; final-judgment cross-family pairs averaged 3.60 (gap $+1.10$) and 20.0\% (28 of 140; 13.4\% to 27.2\%) spanned over 10 points.
-Given fixed priors, repeated Luna (high) finals varied by 0.98 points on 140 submissions (1.12 on 817) vs. 0.00 for the 3-grade median; on verifiable reference errors final review tied that median (46 of 49; 93.9\% each, down from 49 of 49), while restrictive rules cut affected scores by 4.50 and 5.75 of 18.75 rubric points.
-Of 2,573 recorded shared initial attempts, 2.06\% failed (0.35\% malformed caught by structural checks, 0.36\% of 2,529 completed; 1.71\% API/runtime interruptions recovered by reruns).
-Rubric admissibility, cross-family gauge qualification, and expert-adjudicated validation remain the bottlenecks before reducing human review.
+Across 817 chemical engineering homework submissions and 6 setups on 140 shared submissions (\$0.24 to \$10.36/submission, 43.9$\times$), overall agreement was high (6-setup ICC(A,1) = 0.932; 4 Codex/GPT-5.6 final means within 0.55 points; full-course Luna vs.\ Sol $r = 0.968$, MAD 2.83 at 20.2$\times$ cost ratio).
+Same-stage initial MAD averaged 2.96 within GPT-5.6 (vs.\ 2.50 rerun; gap $+0.46$) and 3.57 across families; final cross-family pairs averaged 3.60 (gap $+1.10$), and 20.0\% (28 of 140; 13.4\% to 27.2\%) spanned over 10 points.
+Given fixed priors, repeated Luna (high) finals varied by 0.98 points on 140 submissions (1.12 on 817) vs.\ 0.00 for the 3-grade median; on verifiable reference errors final review tied that median (46 of 49; 93.9\% each, down from 49 of 49), while restrictive rules cut affected scores by 4.50 and 5.75 of 18.75 rubric points.
+Of 2,573 shared initial attempts, 2.06\% failed (0.35\% malformed, 0.36\% of 2,529 completed; 1.71\% API/runtime interruptions recovered by reruns).
+Rubric admissibility, cross-family gauge calibration, and expert-adjudicated validation govern safe deployment across chemical engineering courses.
 
 \section{Acknowledgements}
 The authors gratefully acknowledge the Davidson School of Chemical Engineering and the \pending{insert Purdue College of Engineering program name and award identifier} at Purdue University for funding Sergey Gusev.

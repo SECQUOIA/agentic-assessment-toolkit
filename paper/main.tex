@@ -20,6 +20,7 @@
 \usepackage{placeins}
 \usepackage[colorlinks=true,linkcolor=figLink,citecolor=figLink,urlcolor=figLink]{hyperref}
 \usepackage{doi}
+\usepackage{orcidlink}
 
 \definecolor{figBlue}{HTML}{0072B2}
 \definecolor{figTeal}{HTML}{009E73}
@@ -52,10 +53,9 @@
 \newcommand{\toolkitrepositoryurl}{%
   \url{https://github.com/SECQUOIA/agentic-assessment-toolkit}}
 
-\title{Repeatable but Not Interchangeable: Evaluating LLM Grading on
-Authentic Coursework}
+\title{Automated Grading of Chemical Engineering Homework Assignments with Language Models}
 
-\author{Sergey Gusev\textsuperscript{1} and David E. Bernal Neira\textsuperscript{1,2}\\
+\author{Sergey Gusev\textsuperscript{1}\,\raisebox{0.2ex}{\orcidlink{0009-0004-1639-4048}} and David E. Bernal Neira\textsuperscript{1,2}\,\raisebox{0.2ex}{\orcidlink{0000-0002-8308-5016}}\\
 \textsuperscript{1}Davidson School of Chemical Engineering, Purdue University,\\
 West Lafayette, Indiana, USA\\
 \textsuperscript{2}Physical Science and Engineering Division, Chemical Engineering Program,\\
@@ -66,9 +66,6 @@ King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia
 \begin{document}
 
 \maketitle
-\begin{center}
-\small ORCIDs: Sergey Gusev \url{https://orcid.org/0009-0004-1639-4048}; David E. Bernal Neira \url{https://orcid.org/0000-0002-8308-5016}.
-\end{center}
 
 \begin{abstract}
 Automated grading of engineering coursework acts as a measurement system whose
@@ -86,11 +83,15 @@ grader setups varying model, agent harness, or reasoning setting graded a
 shared hash-based sample of 140 submissions (26 students).
 Within-setup rerun repeatability averaged 2.20 percentage points (mean pairwise
 absolute difference; range 1.08 to 2.84; 2.50 across GPT-5.6 setups).
+Overall cross-setup agreement was high (6-setup ICC(A,1) = 0.932; ICC(C,1) =
+0.946; 4 Codex/GPT-5.6 final means within 0.55 points; full-course Luna vs.
+Sol $r = 0.968$, ICC(A,1) = 0.967, MAD 2.83 across a 20.2-fold cost difference).
 On the same initial-grade stage, pairwise differences averaged 2.96 points
 within Codex/GPT-5.6 setups (gap $+0.46$ over GPT-5.6 reruns) and 3.57 points
-across model-harness families; across final judgments, cross-family pairs
-averaged 3.60 points, and the 6-setup range exceeded 10 points for 20.0\% of
-submissions (28 of 140; 95\% student-clustered CI, 13.4\% to 27.2\%).
+across model-harness families; across final judgments, Claude setups averaged
+$+1.73$ and $+3.74$ points higher, cross-family pairs averaged 3.60 points, and
+the 6-setup range exceeded 10 points for 20.0\% of submissions (28 of 140; 95\%
+student-clustered CI, 13.4\% to 27.2\%).
 Recorded list-price cost equivalents under subscription authentication spanned
 \$0.24 to \$10.36 per submission (43.9 times higher in total expenditure),
 tracking repeatability weakly and non-monotonically without establishing
@@ -157,6 +158,21 @@ access alone does not establish accurate or repeatable grading
 engineering exams; here we extend that work to a full semester by decomposing
 repeatability, cross-family reproducibility, and systematic score offsets, and
 by pairing matched rubric perturbations with deterministic output checks.
+Within chemical engineering and process systems engineering education
+specifically, homework assignments combine mathematical derivations, plots,
+diagrams, simulations, and engineering justifications
+\citep{fikar2025-teaching-automatic-control-for-chemical,ravi2023-evolving-trends-in-student-assessment}.
+Studies evaluating language models on chemical engineering coursework document
+strong recall alongside numerical, unit-conversion, sign, context, and diagram
+errors on multi-step problems
+\citep{tsai2023-exploring-the-use-of-large,keith2025-harnessing-generative-ai-in-chemical,loubet2025-using-large-language-models-for,chakraborty2026-artificial-intelligence-ai-usage-in,babaa2026-multi-ai-comparison-for-developing,reyes2026-first-do-no-harm-a,caccavale2024-fermentai-large-language-models-in},
+and stakeholder surveys and rubric reviews emphasize verification burden,
+staff caution, examiner discretion, and marker calibration
+\citep{cunningham2026-integrating-generative-artificial-intelligence-into,lewin2026-generative-ai-in-process-design,tahmoorian2026-rubrics-and-objectivity-in-engineering,steen2025-treating-engineering-students-equally-without,luberti2026-enhancing-feedback-on-continuous-assessments,taralkar2026-rethinking-summative-assessment-for-the}.
+Closest to automated homework grading in chemical engineering,
+\citet{xiao2025-generative-ai-in-graduate-bioprocess} tested GPT-4o and o1 as
+binary graders on graduate bioprocess exams, reporting 46\% and 27\%
+discrepancies against a human grader and missed handwritten markings.
 
 In this retrospective case study, we evaluate a containerized grading system
 on authentic coursework from one completed Process Dynamics and Control course.
@@ -420,10 +436,11 @@ lowers the 6-setup range to 6.085, the share above 10 points to 14.2\% (17 of
 120), and the cross-family gap to $+0.942$ (across all 7 drops, the share
 above 10 points ranges from 14.2\% to 22.5\% and the gap from $+0.746$ to
 $+1.265$).
-Although overall cross-setup ICC(A,1) was 0.932 (ICC(C,1) = 0.946),
-letter-grade swings exceeding 10 points on 1 in 5 submissions and 1.73 to
-3.74-point systematic offsets show that setups are not interchangeable for
-individual student scores.
+Although overall cross-setup ICC(A,1) was 0.932 (ICC(C,1) = 0.946), showing
+strong agreement on class-wide ranking and variance, systematic 1.73 to
+3.74-point cross-family offsets and individual swings exceeding 10 points on 1
+in 5 submissions motivate calibration and targeted review before substituting
+one setup for another.
 
 \begin{table*}[tbp]
   \caption{Final-grade distributions, initial-grade repeatability across 3
@@ -706,10 +723,18 @@ in grader judgment under the coarse scheme, not rounding alone.
 \section{Discussion and practical guidance}
 \label{sec:discussion}
 
-Two practical lessons emerge from this single-course case study.
-First, internal repeatability, low cost, and closeness to one historical grade
+Two practical lessons emerge from this single-course chemical engineering case
+study.
+First, strong overall agreement (ICC(A,1) = 0.932; full-course $r = 0.968$)
+shows that current language models can align closely on routine derivations
+and class-wide rankings, echoing the contrast in chemical engineering
+benchmarks between structured tasks and open-ended judgment
+\citep{loubet2025-using-large-language-models-for,chakraborty2026-artificial-intelligence-ai-usage-in,reyes2026-first-do-no-harm-a}.
+Yet internal repeatability, low cost, and closeness to one historical grade
 record cannot substitute for an admissibility audit of the rubric and an
-independent validity reference.
+independent validity reference, consistent with examiner discretion findings
+and stakeholder concerns in chemical engineering programs
+\citep{steen2025-treating-engineering-students-equally-without,lewin2026-generative-ai-in-process-design,tahmoorian2026-rubrics-and-objectivity-in-engineering}.
 Graders verified checkable mathematics even when both the rubric and the
 reference solution disagreed with the correct derivation, yet they faithfully
 enforced a restrictive categorical rule against defensible reasoning.
@@ -718,7 +743,8 @@ multi-path derivations, or partially underspecified engineering questions
 remains an open empirical question that requires broader perturbation designs.
 
 Second, separating model, agent harness, and reasoning effects matters for
-deployment decisions.
+deployment decisions, echoing human teaching-assistant calibration needs
+\citep{luberti2026-enhancing-feedback-on-continuous-assessments}.
 Because Codex ran GPT-5.6 models and Claude Code ran Claude 5 models, our
 cross-vendor differences describe complete grading pipelines, including tool
 use, document inspection behavior, and output formatting.
@@ -801,11 +827,15 @@ and data-release boundaries.
 \section{Conclusion}
 \label{sec:conclusion}
 
-On authentic, multimodal submissions from one completed chemical engineering
-course, GPT-5.6 Sol and GPT-5.6 Luna (high) each graded all 817 submissions
-and 6 complete grader setups graded a shared 140-submission sample with
-recorded list-price equivalents spanning \$0.24 to \$10.36 per submission
+On authentic, multimodal homework submissions from one completed chemical
+engineering course, GPT-5.6 Sol and GPT-5.6 Luna (high) each graded all 817
+submissions and 6 complete grader setups graded a shared 140-submission sample
+with recorded list-price equivalents spanning \$0.24 to \$10.36 per submission
 (43.9 times overall).
+Overall agreement was high: 6-setup cross-setup ICC(A,1) reached 0.932
+(ICC(C,1) = 0.946), all 4 Codex/GPT-5.6 final means clustered within 0.55
+points, and full-course Luna and Sol final judgments correlated at $r = 0.968$
+(ICC(A,1) = 0.967, MAD 2.83) across a 20.2-fold cost difference.
 On the same initial-grade stage, cross-setup MAD was 2.96 points within
 Codex/GPT-5.6 setups (versus 2.50 rerun; paired gap $+0.46$) and 3.57 points
 across model-harness families; across final judgments, cross-family pairs
